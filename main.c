@@ -5,14 +5,14 @@
  *@details Este arquivo contem funcoes para realizar ...
  *
  *@autor Gabriel R. 
- *Jo„o gabriel
+ *Jo√£o gabriel
  *Yara Maciel
  *
  *@date 2026
  *@version 1.0.0
  */
 
-olaaaaa
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
