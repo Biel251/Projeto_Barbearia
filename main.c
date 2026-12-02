@@ -12,7 +12,6 @@
  *@version 1.0.0
  */
 
-olaaaaaaaaaaaaaaaaaaa
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
