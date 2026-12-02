@@ -6,6 +6,8 @@
  *para realizar soma, subtracao, multiplicacao e divisao de numeros inteiros
  *
  *@autor Gabriel R.
+ *João Gabriel
+ *Yara
  *@date 2026
  *@version 1.0.0
  */
