@@ -24,7 +24,7 @@ PROJECT_LOGO           =
 PROJECT_ICON           =
 
 
-OUTPUT_DIRECTORY       = C:/Users/biel-/ProjetoBarbearia/Projeto_Barbearia
+OUTPUT_DIRECTORY       =
 
 
 CREATE_SUBDIRS         = NO
@@ -103,7 +103,7 @@ TAB_SIZE               = 4
 ALIASES                =
 
 
-OPTIMIZE_OUTPUT_FOR_C  = YES
+OPTIMIZE_OUTPUT_FOR_C  = NO
 
 
 OPTIMIZE_OUTPUT_JAVA   = NO
@@ -230,7 +230,7 @@ INTERNAL_DOCS          = NO
 CASE_SENSE_NAMES       = SYSTEM
 
 
-HIDE_SCOPE_NAMES       = YES
+HIDE_SCOPE_NAMES       = NO
 
 
 HIDE_COMPOUND_REFERENCE= NO
@@ -358,7 +358,7 @@ WARN_LOGFILE           =
 #---------------------------------------------------------------------------
 
 
-INPUT                  = C:/Users/biel-/ProjetoBarbearia/Projeto_Barbearia
+INPUT                  =
 
 
 INPUT_ENCODING         = UTF-8
@@ -729,7 +729,7 @@ EXTRA_SEARCH_MAPPINGS  =
 #---------------------------------------------------------------------------
 
 
-GENERATE_LATEX         = NO
+GENERATE_LATEX         = YES
 
 
 LATEX_OUTPUT           = latex
