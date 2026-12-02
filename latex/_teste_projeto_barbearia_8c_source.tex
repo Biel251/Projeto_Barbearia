@@ -1,0 +1,78 @@
+\doxysection{Teste\+Projeto\+Barbearia.\+c}
+\hypertarget{_teste_projeto_barbearia_8c_source}{}\label{_teste_projeto_barbearia_8c_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00001}00001\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <locale.h>}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}minunit.h"{}}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00006}00006\ \textcolor{keywordtype}{double}\ preco\_servico(\textcolor{keywordtype}{int}\ codigo);}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00007}00007\ \textcolor{keywordtype}{double}\ calcular\_total(\textcolor{keywordtype}{int}\ servicos[],\ \textcolor{keywordtype}{int}\ tamanho);}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00009}00009\ MU\_TEST(teste\_preco\_servico)\{}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00010}00010\ \ \ \ \ mu\_assert(}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00011}00011\ \ \ \ \ \ \ \ \ preco\_servico(1)==25,}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00012}00012\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Erro\ no\ preço da\ sobrancelha"{}}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00013}00013\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00014}00014\ \ \ \ \ mu\_assert(}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00015}00015\ \ \ \ \ \ \ \ \ preco\_servico(2)==35,}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00016}00016\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Erro\ no\ preço do\ corte"{}}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00017}00017\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00018}00018\ \ \ \ \ mu\_assert(}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00019}00019\ \ \ \ \ \ \ \ \ preco\_servico(3)==25,}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00020}00020\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Erro\ no\ preço da\ barba"{}}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00021}00021\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00022}00022\ \ \ \ \ mu\_assert(}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00023}00023\ \ \ \ \ \ \ \ \ preco\_servico(4)==50,}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00024}00024\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Erro\ no\ preço do\ Combo"{}}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00025}00025\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00026}00026\ \ \ \ \ mu\_assert(}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00027}00027\ \ \ \ \ \ \ \ \ preco\_servico(5)==120,}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00028}00028\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Erro\ no\ preço do\ plano"{}}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00029}00029\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00030}00030\ \}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00031}00031\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00032}00032\ MU\_TEST(teste\_preco\_erro)\{}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00033}00033\ \ \ \ \ mu\_assert(}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00034}00034\ \ \ \ \ preco\_servico(0)==-\/1,}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00035}00035\ \ \ \ \ \textcolor{stringliteral}{"{}Erro\ ao\ consultar\ o\ preço do\ serviço"{}}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00036}00036\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00037}00037\ \ \ \ \ mu\_assert(}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00038}00038\ \ \ \ \ preco\_servico(99)==-\/1,}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00039}00039\ \ \ \ \ \textcolor{stringliteral}{"{}Erro\ ao\ consultar\ o\ preço do\ serviço"{}}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00040}00040\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00041}00041\ \}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00042}00042\ MU\_TEST(teste\_calcular\_servicos)\{}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00043}00043\ \ \ \ \ \textcolor{keywordtype}{int}\ servicos[]\ =\ \{1,\ 2\};\ }
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00044}00044\ \ \ \ \ mu\_assert(}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00045}00045\ \ \ \ \ calcular\_total(servicos,\ 2)\ ==\ 50,\ \textcolor{comment}{/*\ não é erro.\ O\ combo\ tem\ desconto\ */}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00046}00046\ \ \ \ \ \textcolor{stringliteral}{"{}Erro\ na\ soma\ dos\ serviços"{}}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00047}00047\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00048}00048\ \}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00050}00050\ MU\_TEST(teste\_calcular\_erro)\{}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00051}00051\ \ \ \ \ \textcolor{keywordtype}{int}\ servicos[]\ =\ \{1,\ 99\};}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00052}00052\ \ \ \ \ mu\_assert(}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00053}00053\ \ \ \ \ calcular\_total(servicos,\ 2)\ ==\ -\/1,}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00054}00054\ \ \ \ \ \textcolor{stringliteral}{"{}Erro\ ao\ somar\ serviços"{}}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00055}00055\ \ \ \ \ );}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00056}00056\ \}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00058}00058\ MU\_TEST\_SUITE(teste\_suite)\{}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00059}00059\ \ \ \ \ MU\_RUN\_TEST(teste\_preco\_servico);\ \ \ }
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00060}00060\ \ \ \ \ MU\_RUN\_TEST(teste\_preco\_erro);}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00061}00061\ \ \ \ \ MU\_RUN\_TEST(teste\_calcular\_servicos);}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00062}00062\ \ \ \ \ MU\_RUN\_TEST(teste\_calcular\_erro);}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00063}00063\ \}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00065}00065\ \textcolor{keywordtype}{int}\ main\ ()\{}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00066}00066\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00067}00067\ \ \ \ \ setlocale(LC\_CTYPE,\textcolor{stringliteral}{"{}Portuguese"{}});}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00069}00069\ \ \ \ \ MU\_RUN\_SUITE(teste\_suite);}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00070}00070\ \ \ \ \ MU\_REPORT();}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00071}00071\ \ \ \ \ \textcolor{keywordflow}{return}\ MU\_EXIT\_CODE;}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00072}00072\ \}}
+\DoxyCodeLine{\Hypertarget{_teste_projeto_barbearia_8c_source_l00073}00073\ }
+
+\end{DoxyCode}
