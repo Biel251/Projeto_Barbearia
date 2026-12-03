@@ -1,7 +1,7 @@
 var indexSectionsWithContent =
 {
-  0: "cmpv",
-  1: "m",
+  0: "cmptv",
+  1: "mt",
   2: "cpv"
 };
 

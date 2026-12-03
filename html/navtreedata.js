@@ -27,7 +27,7 @@ var NAVTREE =
   [ "Projeto Barbearia", "index.html", [
     [ "Files", "files.html", [
       [ "File List", "files.html", "files_dup" ],
-      [ "Globals", "globals.html", [
+      [ "File Members", "globals.html", [
         [ "All", "globals.html", null ],
         [ "Functions", "globals_func.html", null ]
       ] ]
@@ -37,7 +37,7 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"files.html"
+"_teste_projeto_barbearia_8c.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
