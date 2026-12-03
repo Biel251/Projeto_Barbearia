@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8c.html',
 </div><!--header-->
 <div class="contents">
 
-<p>Implementacao das funções da barbearia.  
+<p>Implementacao das funcoes da barbearia.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
@@ -128,12 +128,22 @@ Functions</h2></td></tr>
 <tr class="memdesc:af56b7812b86f83544c4a2f826454db50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida se o horario escolhido esta disponivel para agendamento.  <br /></td></tr>
 <tr class="memitem:a04df3f6e5ef4b6704337599147c01362" id="r_a04df3f6e5ef4b6704337599147c01362"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a04df3f6e5ef4b6704337599147c01362">validar_usuario</a> (const char cpf[], const char senha[])</td></tr>
 <tr class="memdesc:a04df3f6e5ef4b6704337599147c01362"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida as credenciais de acesso do usuario.  <br /></td></tr>
+<tr class="memitem:adf72ff77a13d3433616f2072d0f0eda2" id="r_adf72ff77a13d3433616f2072d0f0eda2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#adf72ff77a13d3433616f2072d0f0eda2">verificar_conflito_agenda</a> (int barbeiro_solicitado, int dia_solicitado, int hora_solicitada, int barbeiro_ocupado, int dia_ocupado, int hora_ocupada)</td></tr>
+<tr class="memdesc:adf72ff77a13d3433616f2072d0f0eda2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se ha conflito de horario na agenda de um barbeiro.  <br /></td></tr>
+<tr class="memitem:a3ee8ca88565aa79c733d132fd43b6c8e" id="r_a3ee8ca88565aa79c733d132fd43b6c8e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3ee8ca88565aa79c733d132fd43b6c8e">validar_limite_agendamento</a> (int dias_antecedencia)</td></tr>
+<tr class="memdesc:a3ee8ca88565aa79c733d132fd43b6c8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida se a antecedencia do agendamento respeita o limite maximo.  <br /></td></tr>
+<tr class="memitem:af3d6041b56dffd1b9b3f296d9e5192eb" id="r_af3d6041b56dffd1b9b3f296d9e5192eb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af3d6041b56dffd1b9b3f296d9e5192eb">validar_servico_cadastro</a> (int duracao_minutos, double preco, int ativo)</td></tr>
+<tr class="memdesc:af3d6041b56dffd1b9b3f296d9e5192eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida os dados de cadastro e status de um servico.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implementacao das funções da barbearia. </p>
-<p>@autor Gabriel R. João Gabriel Yara Maciel</p>
+<div class="textblock"><p>Implementacao das funcoes da barbearia. </p>
+<dl class="section author"><dt>Author</dt><dd>Gabriel R. </dd>
+<dd>
+Joao Gabriel </dd>
+<dd>
+Yara Maciel</dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2026 </dd></dl>
-<dl class="section version"><dt>Version</dt><dd>1.0.0 </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>1.2.0 </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="aa85914016378b2c449845823fa7cb52d" name="aa85914016378b2c449845823fa7cb52d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa85914016378b2c449845823fa7cb52d">&#9670;&#160;</a></span>calcular_total()</h2>
@@ -192,7 +202,7 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>double O preco do servico ou -1 caso o codigo seja invalido</dd></dl>
-<dl class="section note"><dt>Note</dt><dd>Os codigos validos variam de 1 a 5 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Os codigos validos variam de 1 a 5 (1-Sobrancelha, 2-Corte, 3-Barba, 4-Combo, 5-Plano) </dd></dl>
 
 </div>
 </div>
@@ -221,6 +231,73 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>int 1 se o horario estiver disponivel ou -1 caso contrario</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Horarios validos vao de 9 a 19, exceto as 12 horas </dd></dl>
+
+</div>
+</div>
+<a id="a3ee8ca88565aa79c733d132fd43b6c8e" name="a3ee8ca88565aa79c733d132fd43b6c8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ee8ca88565aa79c733d132fd43b6c8e">&#9670;&#160;</a></span>validar_limite_agendamento()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int validar_limite_agendamento </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>dias_antecedencia</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Valida se a antecedencia do agendamento respeita o limite maximo. </p>
+<p>Atende ao requisito de limite de agendamento futuro, permitindo marcacoes somente com ate 60 dias (dois meses) de antecedencia.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dias_antecedencia</td><td>Quantidade de dias entre a data atual e a data escolhida </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int 1 se estiver dentro do prazo permitido (0 a 60 dias) ou -1 caso contrario</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Dias negativos (passado) ou acima de 60 dias sao bloqueados </dd></dl>
+
+</div>
+</div>
+<a id="af3d6041b56dffd1b9b3f296d9e5192eb" name="af3d6041b56dffd1b9b3f296d9e5192eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3d6041b56dffd1b9b3f296d9e5192eb">&#9670;&#160;</a></span>validar_servico_cadastro()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int validar_servico_cadastro </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>duracao_minutos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>preco</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ativo</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Valida os dados de cadastro e status de um servico. </p>
+<p>Verifica se a duracao em minutos e maior que zero, se o preco e positivo e se o status do servico esta ativo (1) antes de liberar para agenda.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">duracao_minutos</td><td>Tempo estimado do servico em minutos </td></tr>
+    <tr><td class="paramname">preco</td><td>Valor cobrado pelo servico em reais </td></tr>
+    <tr><td class="paramname">ativo</td><td>Indicador de status (1 = ativo, 0 = inativo) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int 1 se o servico for valido e ativo para agendamento, ou -1 caso contrario</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Servicos inativos (ativo != 1) ou com valores zerados/negativos sao recusados </dd></dl>
 
 </div>
 </div>
@@ -254,6 +331,63 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>int 1 se os dados forem validos ou -1 caso algum dado seja invalido</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>O CPF deve conter 11 digitos sem pontuacao e a senha ao menos 8 caracteres </dd></dl>
+
+</div>
+</div>
+<a id="adf72ff77a13d3433616f2072d0f0eda2" name="adf72ff77a13d3433616f2072d0f0eda2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf72ff77a13d3433616f2072d0f0eda2">&#9670;&#160;</a></span>verificar_conflito_agenda()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int verificar_conflito_agenda </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>barbeiro_solicitado</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>dia_solicitado</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>hora_solicitada</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>barbeiro_ocupado</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>dia_ocupado</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>hora_ocupada</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica se ha conflito de horario na agenda de um barbeiro. </p>
+<p>Implementa o requisito de agendamento unico por barbeiro e horario, impedindo reservas duplicadas na mesma data, hora e profissional.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">barbeiro_solicitado</td><td>ID do barbeiro escolhido pelo cliente </td></tr>
+    <tr><td class="paramname">dia_solicitado</td><td>Dia do mes pretendido (1 a 31) </td></tr>
+    <tr><td class="paramname">hora_solicitada</td><td>Hora pretendida para o atendimento </td></tr>
+    <tr><td class="paramname">barbeiro_ocupado</td><td>ID do barbeiro de um agendamento ja ativo </td></tr>
+    <tr><td class="paramname">dia_ocupado</td><td>Dia do agendamento ja ativo </td></tr>
+    <tr><td class="paramname">hora_ocupada</td><td>Hora do agendamento ja ativo </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int 1 se o horario estiver livre ou -1 caso haja conflito</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Retorna -1 somente quando barbeiro, dia e hora coincidem simultaneamente </dd></dl>
 
 </div>
 </div>

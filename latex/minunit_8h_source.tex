@@ -1,385 +1,385 @@
 \doxysection{minunit.\+h}
 \hypertarget{minunit_8h_source}{}\label{minunit_8h_source}
 \begin{DoxyCode}{0}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00001}00001\ \textcolor{comment}{/*}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00002}00002\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2012\ David\ Siñuela\ Pastor,\ siu.4coders@gmail.com}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00003}00003\ \textcolor{comment}{\ *\ }}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00004}00004\ \textcolor{comment}{\ *\ Permission\ is\ hereby\ granted,\ free\ of\ charge,\ to\ any\ person\ obtaining}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00005}00005\ \textcolor{comment}{\ *\ a\ copy\ of\ this\ software\ and\ associated\ documentation\ files\ (the}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00006}00006\ \textcolor{comment}{\ *\ "{}Software"{}),\ to\ deal\ in\ the\ Software\ without\ restriction,\ including}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00007}00007\ \textcolor{comment}{\ *\ without\ limitation\ the\ rights\ to\ use,\ copy,\ modify,\ merge,\ publish,}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00008}00008\ \textcolor{comment}{\ *\ distribute,\ sublicense,\ and/or\ sell\ copies\ of\ the\ Software,\ and\ to}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00009}00009\ \textcolor{comment}{\ *\ permit\ persons\ to\ whom\ the\ Software\ is\ furnished\ to\ do\ so,\ subject\ to}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00010}00010\ \textcolor{comment}{\ *\ the\ following\ conditions:}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00011}00011\ \textcolor{comment}{\ *\ }}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00012}00012\ \textcolor{comment}{\ *\ The\ above\ copyright\ notice\ and\ this\ permission\ notice\ shall\ be}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00013}00013\ \textcolor{comment}{\ *\ included\ in\ all\ copies\ or\ substantial\ portions\ of\ the\ Software.}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00014}00014\ \textcolor{comment}{\ *\ }}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00015}00015\ \textcolor{comment}{\ *\ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF\ ANY\ KIND,}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00016}00016\ \textcolor{comment}{\ *\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED\ TO\ THE\ WARRANTIES\ OF}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00017}00017\ \textcolor{comment}{\ *\ MERCHANTABILITY,\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE\ AND}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00018}00018\ \textcolor{comment}{\ *\ NONINFRINGEMENT.\ IN\ NO\ EVENT\ SHALL\ THE\ AUTHORS\ OR\ COPYRIGHT\ HOLDERS\ BE}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00019}00019\ \textcolor{comment}{\ *\ LIABLE\ FOR\ ANY\ CLAIM,\ DAMAGES\ OR\ OTHER\ LIABILITY,\ WHETHER\ IN\ AN\ ACTION}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00020}00020\ \textcolor{comment}{\ *\ OF\ CONTRACT,\ TORT\ OR\ OTHERWISE,\ ARISING\ FROM,\ OUT\ OF\ OR\ IN\ CONNECTION}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00021}00021\ \textcolor{comment}{\ *\ WITH\ THE\ SOFTWARE\ OR\ THE\ USE\ OR\ OTHER\ DEALINGS\ IN\ THE\ SOFTWARE.}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00022}00022\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00023}00023\ \textcolor{preprocessor}{\#ifndef\ MINUNIT\_MINUNIT\_H}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00024}00024\ \textcolor{preprocessor}{\#define\ MINUNIT\_MINUNIT\_H}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00025}00025\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00026}00026\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00027}00027\ \ \ \ \ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00028}00028\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00029}00029\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00030}00030\ \textcolor{preprocessor}{\#if\ defined(\_WIN32)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00031}00031\ \textcolor{preprocessor}{\#include\ <Windows.h>}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00032}00032\ \textcolor{preprocessor}{\#if\ defined(\_MSC\_VER)\ \&\&\ \_MSC\_VER\ <\ 1900}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00033}00033\ \textcolor{preprocessor}{\ \ \#define\ snprintf\ \_snprintf}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00034}00034\ \textcolor{preprocessor}{\ \ \#define\ \_\_func\_\_\ \_\_FUNCTION\_\_}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00035}00035\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00036}00036\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00037}00037\ \textcolor{preprocessor}{\#elif\ defined(\_\_unix\_\_)\ ||\ defined(\_\_unix)\ ||\ defined(unix)\ ||\ (defined(\_\_APPLE\_\_)\ \&\&\ defined(\_\_MACH\_\_))}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00038}00038\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00039}00039\ \textcolor{comment}{/*\ Change\ POSIX\ C\ SOURCE\ version\ for\ pure\ c99\ compilers\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00040}00040\ \textcolor{preprocessor}{\#if\ !defined(\_POSIX\_C\_SOURCE)\ ||\ \_POSIX\_C\_SOURCE\ <\ 200112L}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00041}00041\ \textcolor{preprocessor}{\#undef\ \_POSIX\_C\_SOURCE}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00042}00042\ \textcolor{preprocessor}{\#define\ \_POSIX\_C\_SOURCE\ 200112L}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00043}00043\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00044}00044\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00045}00045\ \textcolor{preprocessor}{\#include\ <unistd.h>}\ \textcolor{comment}{/*\ POSIX\ flags\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00046}00046\ \textcolor{preprocessor}{\#include\ <time.h>}\ \ \ \textcolor{comment}{/*\ clock\_gettime(),\ time()\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00047}00047\ \textcolor{preprocessor}{\#include\ <sys/time.h>}\ \ \ \textcolor{comment}{/*\ gethrtime(),\ gettimeofday()\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00048}00048\ \textcolor{preprocessor}{\#include\ <sys/resource.h>}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00049}00049\ \textcolor{preprocessor}{\#include\ <sys/times.h>}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00050}00050\ \textcolor{preprocessor}{\#include\ <string.h>}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00051}00051\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00052}00052\ \textcolor{preprocessor}{\#if\ defined(\_\_MACH\_\_)\ \&\&\ defined(\_\_APPLE\_\_)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00053}00053\ \textcolor{preprocessor}{\#include\ <mach/mach.h>}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00054}00054\ \textcolor{preprocessor}{\#include\ <mach/mach\_time.h>}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00055}00055\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00056}00056\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00057}00057\ \textcolor{preprocessor}{\#if\ \_\_GNUC\_\_\ >=\ 5\ \&\&\ !defined(\_\_STDC\_VERSION\_\_)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00058}00058\ \textcolor{preprocessor}{\#define\ \_\_func\_\_\ \_\_extension\_\_\ \_\_FUNCTION\_\_}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00059}00059\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00060}00060\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00061}00061\ \textcolor{preprocessor}{\#else}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00062}00062\ \textcolor{preprocessor}{\#error\ "{}Unable\ to\ define\ timers\ for\ an\ unknown\ OS."{}}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00063}00063\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00064}00064\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00065}00065\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00066}00066\ \textcolor{preprocessor}{\#include\ <math.h>}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00067}00067\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00068}00068\ \textcolor{comment}{/*\ \ Maximum\ length\ of\ last\ message\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00069}00069\ \textcolor{preprocessor}{\#define\ MINUNIT\_MESSAGE\_LEN\ 1024}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00070}00070\ \textcolor{comment}{/*\ \ Accuracy\ with\ which\ floats\ are\ compared\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00071}00071\ \textcolor{preprocessor}{\#define\ MINUNIT\_EPSILON\ 1E-\/12}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00072}00072\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00073}00073\ \textcolor{comment}{/*\ \ Misc.\ counters\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00074}00074\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ minunit\_run\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00075}00075\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ minunit\_assert\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00076}00076\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ minunit\_fail\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00077}00077\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ minunit\_status\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00078}00078\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00079}00079\ \textcolor{comment}{/*\ \ Timers\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00080}00080\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ minunit\_real\_timer\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00081}00081\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ minunit\_proc\_timer\ =\ 0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00082}00082\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00083}00083\ \textcolor{comment}{/*\ \ Last\ message\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00084}00084\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{char}\ minunit\_last\_message[MINUNIT\_MESSAGE\_LEN];}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00085}00085\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00086}00086\ \textcolor{comment}{/*\ \ Test\ setup\ and\ teardown\ function\ pointers\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00087}00087\ \textcolor{keyword}{static}\ void\ (*minunit\_setup)(void)\ =\ NULL;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00088}00088\ \textcolor{keyword}{static}\ void\ (*minunit\_teardown)(void)\ =\ NULL;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00089}00089\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00090}00090\ \textcolor{comment}{/*\ \ Definitions\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00091}00091\ \textcolor{preprocessor}{\#define\ MU\_TEST(method\_name)\ static\ void\ method\_name(void)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00092}00092\ \textcolor{preprocessor}{\#define\ MU\_TEST\_SUITE(suite\_name)\ static\ void\ suite\_name(void)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00093}00093\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00094}00094\ \textcolor{preprocessor}{\#define\ MU\_\_SAFE\_BLOCK(block)\ do\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00095}00095\ \textcolor{preprocessor}{\ \ \ \ block\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00096}00096\ \textcolor{preprocessor}{\}\ while(0)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00097}00097\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00098}00098\ \textcolor{comment}{/*\ \ Run\ test\ suite\ and\ unset\ setup\ and\ teardown\ functions\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00099}00099\ \textcolor{preprocessor}{\#define\ MU\_RUN\_SUITE(suite\_name)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00100}00100\ \textcolor{preprocessor}{\ \ \ \ suite\_name();\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00101}00101\ \textcolor{preprocessor}{\ \ \ \ minunit\_setup\ =\ NULL;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00102}00102\ \textcolor{preprocessor}{\ \ \ \ minunit\_teardown\ =\ NULL;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00103}00103\ \textcolor{preprocessor}{)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00104}00104\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00105}00105\ \textcolor{comment}{/*\ \ Configure\ setup\ and\ teardown\ functions\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00106}00106\ \textcolor{preprocessor}{\#define\ MU\_SUITE\_CONFIGURE(setup\_fun,\ teardown\_fun)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00107}00107\ \textcolor{preprocessor}{\ \ \ \ minunit\_setup\ =\ setup\_fun;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00108}00108\ \textcolor{preprocessor}{\ \ \ \ minunit\_teardown\ =\ teardown\_fun;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00109}00109\ \textcolor{preprocessor}{)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00110}00110\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00111}00111\ \textcolor{comment}{/*\ \ Test\ runner\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00112}00112\ \textcolor{preprocessor}{\#define\ MU\_RUN\_TEST(test)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00113}00113\ \textcolor{preprocessor}{\ \ \ \ if\ (minunit\_real\_timer==0\ \&\&\ minunit\_proc\_timer==0)\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00114}00114\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_real\_timer\ =\ mu\_timer\_real();\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00115}00115\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_proc\_timer\ =\ mu\_timer\_cpu();\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00116}00116\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00117}00117\ \textcolor{preprocessor}{\ \ \ \ if\ (minunit\_setup)\ (*minunit\_setup)();\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00118}00118\ \textcolor{preprocessor}{\ \ \ \ minunit\_status\ =\ 0;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00119}00119\ \textcolor{preprocessor}{\ \ \ \ test();\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00120}00120\ \textcolor{preprocessor}{\ \ \ \ minunit\_run++;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00121}00121\ \textcolor{preprocessor}{\ \ \ \ if\ (minunit\_status)\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00122}00122\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_fail++;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00123}00123\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}F"{});\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00124}00124\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}\(\backslash\)n\%s\(\backslash\)n"{},\ minunit\_last\_message);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00125}00125\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00126}00126\ \textcolor{preprocessor}{\ \ \ \ (void)fflush(stdout);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00127}00127\ \textcolor{preprocessor}{\ \ \ \ if\ (minunit\_teardown)\ (*minunit\_teardown)();\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00128}00128\ \textcolor{preprocessor}{)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00129}00129\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00130}00130\ \textcolor{comment}{/*\ \ Report\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00131}00131\ \textcolor{preprocessor}{\#define\ MU\_REPORT()\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00132}00132\ \textcolor{preprocessor}{\ \ \ \ double\ minunit\_end\_real\_timer;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00133}00133\ \textcolor{preprocessor}{\ \ \ \ double\ minunit\_end\_proc\_timer;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00134}00134\ \textcolor{preprocessor}{\ \ \ \ printf("{}\(\backslash\)n\(\backslash\)n\%d\ tests,\ \%d\ assertions,\ \%d\ failures\(\backslash\)n"{},\ minunit\_run,\ minunit\_assert,\ minunit\_fail);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00135}00135\ \textcolor{preprocessor}{\ \ \ \ minunit\_end\_real\_timer\ =\ mu\_timer\_real();\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00136}00136\ \textcolor{preprocessor}{\ \ \ \ minunit\_end\_proc\_timer\ =\ mu\_timer\_cpu();\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00137}00137\ \textcolor{preprocessor}{\ \ \ \ printf("{}\(\backslash\)nFinished\ in\ \%.8f\ seconds\ (real)\ \%.8f\ seconds\ (proc)\(\backslash\)n\(\backslash\)n"{},\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00138}00138\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_end\_real\_timer\ -\/\ minunit\_real\_timer,\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00139}00139\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_end\_proc\_timer\ -\/\ minunit\_proc\_timer);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00140}00140\ \textcolor{preprocessor}{)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00141}00141\ \textcolor{preprocessor}{\#define\ MU\_EXIT\_CODE\ minunit\_fail}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00142}00142\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00143}00143\ \textcolor{comment}{/*\ \ Assertions\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00144}00144\ \textcolor{preprocessor}{\#define\ mu\_check(test)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00145}00145\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00146}00146\ \textcolor{preprocessor}{\ \ \ \ if\ (!(test))\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00147}00147\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ \%s"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ \#test);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00148}00148\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00149}00149\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00150}00150\ \textcolor{preprocessor}{\ \ \ \ \}\ else\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00151}00151\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}."{});\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00152}00152\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00153}00153\ \textcolor{preprocessor}{)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00154}00154\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00155}00155\ \textcolor{preprocessor}{\#define\ mu\_fail(message)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00156}00156\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00157}00157\ \textcolor{preprocessor}{\ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ \%s"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ message);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00158}00158\ \textcolor{preprocessor}{\ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00159}00159\ \textcolor{preprocessor}{\ \ \ \ return;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00160}00160\ \textcolor{preprocessor}{)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00161}00161\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00162}00162\ \textcolor{preprocessor}{\#define\ mu\_assert(test,\ message)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00163}00163\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00164}00164\ \textcolor{preprocessor}{\ \ \ \ if\ (!(test))\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00165}00165\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ \%s"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ message);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00166}00166\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00167}00167\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00168}00168\ \textcolor{preprocessor}{\ \ \ \ \}\ else\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00169}00169\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}."{});\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00170}00170\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00171}00171\ \textcolor{preprocessor}{)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00172}00172\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00173}00173\ \textcolor{preprocessor}{\#define\ mu\_assert\_int\_eq(expected,\ result)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00174}00174\ \textcolor{preprocessor}{\ \ \ \ int\ minunit\_tmp\_e;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00175}00175\ \textcolor{preprocessor}{\ \ \ \ int\ minunit\_tmp\_r;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00176}00176\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00177}00177\ \textcolor{preprocessor}{\ \ \ \ minunit\_tmp\_e\ =\ (expected);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00178}00178\ \textcolor{preprocessor}{\ \ \ \ minunit\_tmp\_r\ =\ (result);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00179}00179\ \textcolor{preprocessor}{\ \ \ \ if\ (minunit\_tmp\_e\ !=\ minunit\_tmp\_r)\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00180}00180\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ \%d\ expected\ but\ was\ \%d"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ minunit\_tmp\_e,\ minunit\_tmp\_r);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00181}00181\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00182}00182\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00183}00183\ \textcolor{preprocessor}{\ \ \ \ \}\ else\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00184}00184\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}."{});\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00185}00185\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00186}00186\ \textcolor{preprocessor}{)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00187}00187\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00188}00188\ \textcolor{preprocessor}{\#define\ mu\_assert\_double\_eq(expected,\ result)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00189}00189\ \textcolor{preprocessor}{\ \ \ \ double\ minunit\_tmp\_e;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00190}00190\ \textcolor{preprocessor}{\ \ \ \ double\ minunit\_tmp\_r;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00191}00191\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00192}00192\ \textcolor{preprocessor}{\ \ \ \ minunit\_tmp\_e\ =\ (expected);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00193}00193\ \textcolor{preprocessor}{\ \ \ \ minunit\_tmp\_r\ =\ (result);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00194}00194\ \textcolor{preprocessor}{\ \ \ \ if\ (fabs(minunit\_tmp\_e-\/minunit\_tmp\_r)\ >\ MINUNIT\_EPSILON)\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00195}00195\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ int\ minunit\_significant\_figures\ =\ 1\ -\/\ log10(MINUNIT\_EPSILON);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00196}00196\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ \%.*g\ expected\ but\ was\ \%.*g"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ minunit\_significant\_figures,\ minunit\_tmp\_e,\ minunit\_significant\_figures,\ minunit\_tmp\_r);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00197}00197\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00198}00198\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00199}00199\ \textcolor{preprocessor}{\ \ \ \ \}\ else\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00200}00200\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}."{});\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00201}00201\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00202}00202\ \textcolor{preprocessor}{)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00203}00203\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00204}00204\ \textcolor{preprocessor}{\#define\ mu\_assert\_string\_eq(expected,\ result)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00205}00205\ \textcolor{preprocessor}{\ \ \ \ const\ char*\ minunit\_tmp\_e\ =\ expected;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00206}00206\ \textcolor{preprocessor}{\ \ \ \ const\ char*\ minunit\_tmp\_r\ =\ result;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00207}00207\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00208}00208\ \textcolor{preprocessor}{\ \ \ \ if\ (!minunit\_tmp\_e)\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00209}00209\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_tmp\_e\ =\ "{}<null\ pointer>"{};\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00210}00210\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00211}00211\ \textcolor{preprocessor}{\ \ \ \ if\ (!minunit\_tmp\_r)\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00212}00212\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_tmp\_r\ =\ "{}<null\ pointer>"{};\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00213}00213\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00214}00214\ \textcolor{preprocessor}{\ \ \ \ if(strcmp(minunit\_tmp\_e,\ minunit\_tmp\_r)\ !=\ 0)\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00215}00215\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ '\%s'\ expected\ but\ was\ '\%s'"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ minunit\_tmp\_e,\ minunit\_tmp\_r);\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00216}00216\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00217}00217\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return;\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00218}00218\ \textcolor{preprocessor}{\ \ \ \ \}\ else\ \{\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00219}00219\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}."{});\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00220}00220\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00221}00221\ \textcolor{preprocessor}{)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00222}00222\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00223}00223\ \textcolor{comment}{/*}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00224}00224\ \textcolor{comment}{\ *\ The\ following\ two\ functions\ were\ written\ by\ David\ Robert\ Nadeau}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00225}00225\ \textcolor{comment}{\ *\ from\ http://NadeauSoftware.com/\ and\ distributed\ under\ the}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00226}00226\ \textcolor{comment}{\ *\ Creative\ Commons\ Attribution\ 3.0\ Unported\ License}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00227}00227\ \textcolor{comment}{\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00228}00228\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00236}00236\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ mu\_timer\_real(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00237}00237\ \{}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00238}00238\ \textcolor{preprocessor}{\#if\ defined(\_WIN32)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00239}00239\ \ \ \ \ \textcolor{comment}{/*\ Windows\ 2000\ and\ later.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00240}00240\ \ \ \ \ LARGE\_INTEGER\ Time;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00241}00241\ \ \ \ \ LARGE\_INTEGER\ Frequency;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00242}00242\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00243}00243\ \ \ \ \ QueryPerformanceFrequency(\&Frequency);}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00244}00244\ \ \ \ \ QueryPerformanceCounter(\&Time);}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00245}00245\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00246}00246\ \ \ \ \ Time.QuadPart\ *=\ 1000000;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00247}00247\ \ \ \ \ Time.QuadPart\ /=\ Frequency.QuadPart;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00248}00248\ \ \ \ \ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00249}00249\ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})Time.QuadPart\ /\ 1000000.0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00250}00250\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00251}00251\ \textcolor{preprocessor}{\#elif\ (defined(\_\_hpux)\ ||\ defined(hpux))\ ||\ ((defined(\_\_sun\_\_)\ ||\ defined(\_\_sun)\ ||\ defined(sun))\ \&\&\ (defined(\_\_SVR4)\ ||\ defined(\_\_svr4\_\_)))}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00252}00252\ \ \ \ \ \textcolor{comment}{/*\ HP-\/UX,\ Solaris.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00253}00253\ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})gethrtime(\ )\ /\ 1000000000.0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00254}00254\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00255}00255\ \textcolor{preprocessor}{\#elif\ defined(\_\_MACH\_\_)\ \&\&\ defined(\_\_APPLE\_\_)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00256}00256\ \ \ \ \ \textcolor{comment}{/*\ OSX.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00257}00257\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ timeConvert\ =\ 0.0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00258}00258\ \ \ \ \ \textcolor{keywordflow}{if}\ (\ timeConvert\ ==\ 0.0\ )}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00259}00259\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00260}00260\ \ \ \ \ \ \ \ \ mach\_timebase\_info\_data\_t\ timeBase;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00261}00261\ \ \ \ \ \ \ \ \ (void)mach\_timebase\_info(\ \&timeBase\ );}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00262}00262\ \ \ \ \ \ \ \ \ timeConvert\ =\ (double)timeBase.numer\ /}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00263}00263\ \ \ \ \ \ \ \ \ \ \ \ \ (\textcolor{keywordtype}{double})timeBase.denom\ /}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00264}00264\ \ \ \ \ \ \ \ \ \ \ \ \ 1000000000.0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00265}00265\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00266}00266\ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})mach\_absolute\_time(\ )\ *\ timeConvert;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00267}00267\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00268}00268\ \textcolor{preprocessor}{\#elif\ defined(\_POSIX\_VERSION)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00269}00269\ \ \ \ \ \textcolor{comment}{/*\ POSIX.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00270}00270\ \ \ \ \ \textcolor{keyword}{struct\ }timeval\ tm;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00271}00271\ \textcolor{preprocessor}{\#if\ defined(\_POSIX\_TIMERS)\ \&\&\ (\_POSIX\_TIMERS\ >\ 0)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00272}00272\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00273}00273\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }timespec\ ts;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00274}00274\ \textcolor{preprocessor}{\#if\ defined(CLOCK\_MONOTONIC\_PRECISE)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00275}00275\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ BSD.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00276}00276\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ CLOCK\_MONOTONIC\_PRECISE;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00277}00277\ \textcolor{preprocessor}{\#elif\ defined(CLOCK\_MONOTONIC\_RAW)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00278}00278\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Linux.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00279}00279\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ CLOCK\_MONOTONIC\_RAW;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00280}00280\ \textcolor{preprocessor}{\#elif\ defined(CLOCK\_HIGHRES)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00281}00281\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Solaris.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00282}00282\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ CLOCK\_HIGHRES;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00283}00283\ \textcolor{preprocessor}{\#elif\ defined(CLOCK\_MONOTONIC)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00284}00284\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ AIX,\ BSD,\ Linux,\ POSIX,\ Solaris.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00285}00285\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ CLOCK\_MONOTONIC;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00286}00286\ \textcolor{preprocessor}{\#elif\ defined(CLOCK\_REALTIME)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00287}00287\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ AIX,\ BSD,\ HP-\/UX,\ Linux,\ POSIX.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00288}00288\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ CLOCK\_REALTIME;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00289}00289\ \textcolor{preprocessor}{\#else}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00290}00290\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ (clockid\_t)-\/1;\ \textcolor{comment}{/*\ Unknown.\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00291}00291\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ CLOCK\_*\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00292}00292\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ \textcolor{keywordtype}{id}\ !=\ (clockid\_t)-\/1\ \&\&\ clock\_gettime(\ \textcolor{keywordtype}{id},\ \&ts\ )\ !=\ -\/1\ )}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00293}00293\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})ts.tv\_sec\ +}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00294}00294\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (double)ts.tv\_nsec\ /\ 1000000000.0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00295}00295\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Fall\ thru.\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00296}00296\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00297}00297\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_POSIX\_TIMERS\ */}\textcolor{preprocessor}{}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00298}00298\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00299}00299\ \ \ \ \ \textcolor{comment}{/*\ AIX,\ BSD,\ Cygwin,\ HP-\/UX,\ Linux,\ OSX,\ POSIX,\ Solaris.\ -\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00300}00300\ \ \ \ \ gettimeofday(\ \&tm,\ NULL\ );}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00301}00301\ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})tm.tv\_sec\ +\ (double)tm.tv\_usec\ /\ 1000000.0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00302}00302\ \textcolor{preprocessor}{\#else}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00303}00303\ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1.0;\ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Failed.\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00304}00304\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00305}00305\ \}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00306}00306\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00311}00311\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ mu\_timer\_cpu(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00312}00312\ \{}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00313}00313\ \textcolor{preprocessor}{\#if\ defined(\_WIN32)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00314}00314\ \ \ \ \ \textcolor{comment}{/*\ Windows\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00315}00315\ \ \ \ \ FILETIME\ createTime;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00316}00316\ \ \ \ \ FILETIME\ exitTime;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00317}00317\ \ \ \ \ FILETIME\ kernelTime;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00318}00318\ \ \ \ \ FILETIME\ userTime;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00319}00319\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00320}00320\ \ \ \ \ \textcolor{comment}{/*\ This\ approach\ has\ a\ resolution\ of\ 1/64\ second.\ Unfortunately,\ Windows'\ API\ does\ not\ offer\ better\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00321}00321\ \ \ \ \ \textcolor{keywordflow}{if}\ (\ GetProcessTimes(\ GetCurrentProcess(\ ),}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00322}00322\ \ \ \ \ \ \ \ \ \&createTime,\ \&exitTime,\ \&kernelTime,\ \&userTime\ )\ !=\ 0\ )}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00323}00323\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00324}00324\ \ \ \ \ \ \ \ \ ULARGE\_INTEGER\ userSystemTime;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00325}00325\ \ \ \ \ \ \ \ \ memcpy(\&userSystemTime,\ \&userTime,\ \textcolor{keyword}{sizeof}(ULARGE\_INTEGER));}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00326}00326\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})userSystemTime.QuadPart\ /\ 10000000.0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00327}00327\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00328}00328\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00329}00329\ \textcolor{preprocessor}{\#elif\ defined(\_\_unix\_\_)\ ||\ defined(\_\_unix)\ ||\ defined(unix)\ ||\ (defined(\_\_APPLE\_\_)\ \&\&\ defined(\_\_MACH\_\_))}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00330}00330\ \ \ \ \ \textcolor{comment}{/*\ AIX,\ BSD,\ Cygwin,\ HP-\/UX,\ Linux,\ OSX,\ and\ Solaris\ -\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00331}00331\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00332}00332\ \textcolor{preprocessor}{\#if\ defined(\_POSIX\_TIMERS)\ \&\&\ (\_POSIX\_TIMERS\ >\ 0)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00333}00333\ \ \ \ \ \textcolor{comment}{/*\ Prefer\ high-\/res\ POSIX\ timers,\ when\ available.\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00334}00334\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00335}00335\ \ \ \ \ \ \ \ \ clockid\_t\ id;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00336}00336\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }timespec\ ts;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00337}00337\ \textcolor{preprocessor}{\#if\ \_POSIX\_CPUTIME\ >\ 0}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00338}00338\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Clock\ ids\ vary\ by\ OS.\ \ Query\ the\ id,\ if\ possible.\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00339}00339\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ clock\_getcpuclockid(\ 0,\ \&\textcolor{keywordtype}{id}\ )\ ==\ -\/1\ )}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00340}00340\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00341}00341\ \textcolor{preprocessor}{\#if\ defined(CLOCK\_PROCESS\_CPUTIME\_ID)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00342}00342\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Use\ known\ clock\ id\ for\ AIX,\ Linux,\ or\ Solaris.\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00343}00343\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{id}\ =\ CLOCK\_PROCESS\_CPUTIME\_ID;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00344}00344\ \textcolor{preprocessor}{\#elif\ defined(CLOCK\_VIRTUAL)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00345}00345\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Use\ known\ clock\ id\ for\ BSD\ or\ HP-\/UX.\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00346}00346\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{id}\ =\ CLOCK\_VIRTUAL;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00347}00347\ \textcolor{preprocessor}{\#else}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00348}00348\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{id}\ =\ (clockid\_t)-\/1;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00349}00349\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00350}00350\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ \textcolor{keywordtype}{id}\ !=\ (clockid\_t)-\/1\ \&\&\ clock\_gettime(\ \textcolor{keywordtype}{id},\ \&ts\ )\ !=\ -\/1\ )}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00351}00351\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})ts.tv\_sec\ +}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00352}00352\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (double)ts.tv\_nsec\ /\ 1000000000.0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00353}00353\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00354}00354\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00355}00355\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00356}00356\ \textcolor{preprocessor}{\#if\ defined(RUSAGE\_SELF)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00357}00357\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00358}00358\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }rusage\ rusage;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00359}00359\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ getrusage(\ RUSAGE\_SELF,\ \&rusage\ )\ !=\ -\/1\ )}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00360}00360\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})rusage.ru\_utime.tv\_sec\ +}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00361}00361\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (double)rusage.ru\_utime.tv\_usec\ /\ 1000000.0;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00362}00362\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00363}00363\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00364}00364\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00365}00365\ \textcolor{preprocessor}{\#if\ defined(\_SC\_CLK\_TCK)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00366}00366\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00367}00367\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ ticks\ =\ (double)sysconf(\ \_SC\_CLK\_TCK\ );}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00368}00368\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }tms\ tms;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00369}00369\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ times(\ \&tms\ )\ !=\ (clock\_t)-\/1\ )}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00370}00370\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})tms.tms\_utime\ /\ ticks;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00371}00371\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00372}00372\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00373}00373\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00374}00374\ \textcolor{preprocessor}{\#if\ defined(CLOCKS\_PER\_SEC)}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00375}00375\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00376}00376\ \ \ \ \ \ \ \ \ clock\_t\ cl\ =\ clock(\ );}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00377}00377\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ cl\ !=\ (clock\_t)-\/1\ )}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00378}00378\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})cl\ /\ (double)CLOCKS\_PER\_SEC;}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00379}00379\ \ \ \ \ \}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00380}00380\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00381}00381\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00382}00382\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00383}00383\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00384}00384\ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;\ \ \ \ \ \ \textcolor{comment}{/*\ Failed.\ */}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00385}00385\ \}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00386}00386\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00387}00387\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00388}00388\ \}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00389}00389\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00390}00390\ }
-\DoxyCodeLine{\Hypertarget{minunit_8h_source_l00391}00391\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ MINUNIT\_MINUNIT\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2012\ David\ Siñuela\ Pastor,\ siu.4coders@gmail.com}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ }}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Permission\ is\ hereby\ granted,\ free\ of\ charge,\ to\ any\ person\ obtaining}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ a\ copy\ of\ this\ software\ and\ associated\ documentation\ files\ (the}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ "{}Software"{}),\ to\ deal\ in\ the\ Software\ without\ restriction,\ including}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ without\ limitation\ the\ rights\ to\ use,\ copy,\ modify,\ merge,\ publish,}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ distribute,\ sublicense,\ and/or\ sell\ copies\ of\ the\ Software,\ and\ to}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ permit\ persons\ to\ whom\ the\ Software\ is\ furnished\ to\ do\ so,\ subject\ to}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ the\ following\ conditions:}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ }}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ The\ above\ copyright\ notice\ and\ this\ permission\ notice\ shall\ be}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ included\ in\ all\ copies\ or\ substantial\ portions\ of\ the\ Software.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ }}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ THE\ SOFTWARE\ IS\ PROVIDED\ "{}AS\ IS"{},\ WITHOUT\ WARRANTY\ OF\ ANY\ KIND,}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ EXPRESS\ OR\ IMPLIED,\ INCLUDING\ BUT\ NOT\ LIMITED\ TO\ THE\ WARRANTIES\ OF}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ MERCHANTABILITY,\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE\ AND}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ NONINFRINGEMENT.\ IN\ NO\ EVENT\ SHALL\ THE\ AUTHORS\ OR\ COPYRIGHT\ HOLDERS\ BE}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ LIABLE\ FOR\ ANY\ CLAIM,\ DAMAGES\ OR\ OTHER\ LIABILITY,\ WHETHER\ IN\ AN\ ACTION}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ OF\ CONTRACT,\ TORT\ OR\ OTHERWISE,\ ARISING\ FROM,\ OUT\ OF\ OR\ IN\ CONNECTION}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ WITH\ THE\ SOFTWARE\ OR\ THE\ USE\ OR\ OTHER\ DEALINGS\ IN\ THE\ SOFTWARE.}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#ifndef\ MINUNIT\_MINUNIT\_H}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ MINUNIT\_MINUNIT\_H}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#if\ defined(\_WIN32)}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#include\ <Windows.h>}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#if\ defined(\_MSC\_VER)\ \&\&\ \_MSC\_VER\ <\ 1900}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\ \ \#define\ snprintf\ \_snprintf}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\ \ \#define\ \_\_func\_\_\ \_\_FUNCTION\_\_}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#elif\ defined(\_\_unix\_\_)\ ||\ defined(\_\_unix)\ ||\ defined(unix)\ ||\ (defined(\_\_APPLE\_\_)\ \&\&\ defined(\_\_MACH\_\_))}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{/*\ Change\ POSIX\ C\ SOURCE\ version\ for\ pure\ c99\ compilers\ */}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#if\ !defined(\_POSIX\_C\_SOURCE)\ ||\ \_POSIX\_C\_SOURCE\ <\ 200112L}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#undef\ \_POSIX\_C\_SOURCE}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ \_POSIX\_C\_SOURCE\ 200112L}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#include\ <unistd.h>}\ \textcolor{comment}{/*\ POSIX\ flags\ */}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ <time.h>}\ \ \ \textcolor{comment}{/*\ clock\_gettime(),\ time()\ */}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#include\ <sys/time.h>}\ \ \ \textcolor{comment}{/*\ gethrtime(),\ gettimeofday()\ */}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#include\ <sys/resource.h>}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#include\ <sys/times.h>}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#if\ defined(\_\_MACH\_\_)\ \&\&\ defined(\_\_APPLE\_\_)}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#include\ <mach/mach.h>}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#include\ <mach/mach\_time.h>}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#if\ \_\_GNUC\_\_\ >=\ 5\ \&\&\ !defined(\_\_STDC\_VERSION\_\_)}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#define\ \_\_func\_\_\ \_\_extension\_\_\ \_\_FUNCTION\_\_}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#error\ "{}Unable\ to\ define\ timers\ for\ an\ unknown\ OS."{}}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#include\ <math.h>}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{comment}{/*\ \ Maximum\ length\ of\ last\ message\ */}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ MINUNIT\_MESSAGE\_LEN\ 1024}}
+\DoxyCodeLine{00070\ \textcolor{comment}{/*\ \ Accuracy\ with\ which\ floats\ are\ compared\ */}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#define\ MINUNIT\_EPSILON\ 1E-\/12}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{comment}{/*\ \ Misc.\ counters\ */}}
+\DoxyCodeLine{00074\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ minunit\_run\ =\ 0;}
+\DoxyCodeLine{00075\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ minunit\_assert\ =\ 0;}
+\DoxyCodeLine{00076\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ minunit\_fail\ =\ 0;}
+\DoxyCodeLine{00077\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ minunit\_status\ =\ 0;}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \textcolor{comment}{/*\ \ Timers\ */}}
+\DoxyCodeLine{00080\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ minunit\_real\_timer\ =\ 0;}
+\DoxyCodeLine{00081\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ minunit\_proc\_timer\ =\ 0;}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \textcolor{comment}{/*\ \ Last\ message\ */}}
+\DoxyCodeLine{00084\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{char}\ minunit\_last\_message[MINUNIT\_MESSAGE\_LEN];}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \textcolor{comment}{/*\ \ Test\ setup\ and\ teardown\ function\ pointers\ */}}
+\DoxyCodeLine{00087\ \textcolor{keyword}{static}\ void\ (*minunit\_setup)(void)\ =\ NULL;}
+\DoxyCodeLine{00088\ \textcolor{keyword}{static}\ void\ (*minunit\_teardown)(void)\ =\ NULL;}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{comment}{/*\ \ Definitions\ */}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ MU\_TEST(method\_name)\ static\ void\ method\_name(void)}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ MU\_TEST\_SUITE(suite\_name)\ static\ void\ suite\_name(void)}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#define\ MU\_\_SAFE\_BLOCK(block)\ do\ \{\(\backslash\)}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\ \ \ \ block\(\backslash\)}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\}\ while(0)}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \textcolor{comment}{/*\ \ Run\ test\ suite\ and\ unset\ setup\ and\ teardown\ functions\ */}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ MU\_RUN\_SUITE(suite\_name)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\ \ \ \ suite\_name();\(\backslash\)}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\ \ \ \ minunit\_setup\ =\ NULL;\(\backslash\)}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\ \ \ \ minunit\_teardown\ =\ NULL;\(\backslash\)}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{)}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \textcolor{comment}{/*\ \ Configure\ setup\ and\ teardown\ functions\ */}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ MU\_SUITE\_CONFIGURE(setup\_fun,\ teardown\_fun)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\ \ \ \ minunit\_setup\ =\ setup\_fun;\(\backslash\)}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\ \ \ \ minunit\_teardown\ =\ teardown\_fun;\(\backslash\)}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{)}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \textcolor{comment}{/*\ \ Test\ runner\ */}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#define\ MU\_RUN\_TEST(test)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\ \ \ \ if\ (minunit\_real\_timer==0\ \&\&\ minunit\_proc\_timer==0)\ \{\(\backslash\)}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_real\_timer\ =\ mu\_timer\_real();\(\backslash\)}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_proc\_timer\ =\ mu\_timer\_cpu();\(\backslash\)}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\ \ \ \ if\ (minunit\_setup)\ (*minunit\_setup)();\(\backslash\)}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\ \ \ \ minunit\_status\ =\ 0;\(\backslash\)}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\ \ \ \ test();\(\backslash\)}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\ \ \ \ minunit\_run++;\(\backslash\)}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\ \ \ \ if\ (minunit\_status)\ \{\(\backslash\)}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_fail++;\(\backslash\)}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}F"{});\(\backslash\)}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}\(\backslash\)n\%s\(\backslash\)n"{},\ minunit\_last\_message);\(\backslash\)}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\ \ \ \ (void)fflush(stdout);\(\backslash\)}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\ \ \ \ if\ (minunit\_teardown)\ (*minunit\_teardown)();\(\backslash\)}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{)}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \textcolor{comment}{/*\ \ Report\ */}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#define\ MU\_REPORT()\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\ \ \ \ double\ minunit\_end\_real\_timer;\(\backslash\)}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\ \ \ \ double\ minunit\_end\_proc\_timer;\(\backslash\)}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\ \ \ \ printf("{}\(\backslash\)n\(\backslash\)n\%d\ tests,\ \%d\ assertions,\ \%d\ failures\(\backslash\)n"{},\ minunit\_run,\ minunit\_assert,\ minunit\_fail);\(\backslash\)}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\ \ \ \ minunit\_end\_real\_timer\ =\ mu\_timer\_real();\(\backslash\)}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\ \ \ \ minunit\_end\_proc\_timer\ =\ mu\_timer\_cpu();\(\backslash\)}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\ \ \ \ printf("{}\(\backslash\)nFinished\ in\ \%.8f\ seconds\ (real)\ \%.8f\ seconds\ (proc)\(\backslash\)n\(\backslash\)n"{},\(\backslash\)}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_end\_real\_timer\ -\/\ minunit\_real\_timer,\(\backslash\)}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_end\_proc\_timer\ -\/\ minunit\_proc\_timer);\(\backslash\)}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{)}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ MU\_EXIT\_CODE\ minunit\_fail}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \textcolor{comment}{/*\ \ Assertions\ */}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#define\ mu\_check(test)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\ \ \ \ if\ (!(test))\ \{\(\backslash\)}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ \%s"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ \#test);\(\backslash\)}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return;\(\backslash\)}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\ \ \ \ \}\ else\ \{\(\backslash\)}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}."{});\(\backslash\)}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{)}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ mu\_fail(message)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ \%s"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ message);\(\backslash\)}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\ \ \ \ return;\(\backslash\)}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{)}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ mu\_assert(test,\ message)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\ \ \ \ if\ (!(test))\ \{\(\backslash\)}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ \%s"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ message);\(\backslash\)}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return;\(\backslash\)}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\ \ \ \ \}\ else\ \{\(\backslash\)}}
+\DoxyCodeLine{00169\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}."{});\(\backslash\)}}
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{)}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#define\ mu\_assert\_int\_eq(expected,\ result)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\ \ \ \ int\ minunit\_tmp\_e;\(\backslash\)}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\ \ \ \ int\ minunit\_tmp\_r;\(\backslash\)}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\ \ \ \ minunit\_tmp\_e\ =\ (expected);\(\backslash\)}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\ \ \ \ minunit\_tmp\_r\ =\ (result);\(\backslash\)}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\ \ \ \ if\ (minunit\_tmp\_e\ !=\ minunit\_tmp\_r)\ \{\(\backslash\)}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ \%d\ expected\ but\ was\ \%d"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ minunit\_tmp\_e,\ minunit\_tmp\_r);\(\backslash\)}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return;\(\backslash\)}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\ \ \ \ \}\ else\ \{\(\backslash\)}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}."{});\(\backslash\)}}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{)}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#define\ mu\_assert\_double\_eq(expected,\ result)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\ \ \ \ double\ minunit\_tmp\_e;\(\backslash\)}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\ \ \ \ double\ minunit\_tmp\_r;\(\backslash\)}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\ \ \ \ minunit\_tmp\_e\ =\ (expected);\(\backslash\)}}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\ \ \ \ minunit\_tmp\_r\ =\ (result);\(\backslash\)}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\ \ \ \ if\ (fabs(minunit\_tmp\_e-\/minunit\_tmp\_r)\ >\ MINUNIT\_EPSILON)\ \{\(\backslash\)}}
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ int\ minunit\_significant\_figures\ =\ 1\ -\/\ log10(MINUNIT\_EPSILON);\(\backslash\)}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ \%.*g\ expected\ but\ was\ \%.*g"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ minunit\_significant\_figures,\ minunit\_tmp\_e,\ minunit\_significant\_figures,\ minunit\_tmp\_r);\(\backslash\)}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return;\(\backslash\)}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\ \ \ \ \}\ else\ \{\(\backslash\)}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}."{});\(\backslash\)}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{)}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#define\ mu\_assert\_string\_eq(expected,\ result)\ MU\_\_SAFE\_BLOCK(\(\backslash\)}}
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\ \ \ \ const\ char*\ minunit\_tmp\_e\ =\ expected;\(\backslash\)}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\ \ \ \ const\ char*\ minunit\_tmp\_r\ =\ result;\(\backslash\)}}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\ \ \ \ minunit\_assert++;\(\backslash\)}}
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\ \ \ \ if\ (!minunit\_tmp\_e)\ \{\(\backslash\)}}
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_tmp\_e\ =\ "{}<null\ pointer>"{};\(\backslash\)}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\ \ \ \ if\ (!minunit\_tmp\_r)\ \{\(\backslash\)}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_tmp\_r\ =\ "{}<null\ pointer>"{};\(\backslash\)}}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\ \ \ \ if(strcmp(minunit\_tmp\_e,\ minunit\_tmp\_r)\ !=\ 0)\ \{\(\backslash\)}}
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (void)snprintf(minunit\_last\_message,\ MINUNIT\_MESSAGE\_LEN,\ "{}\%s\ failed:\(\backslash\)n\(\backslash\)t\%s:\%d:\ '\%s'\ expected\ but\ was\ '\%s'"{},\ \_\_func\_\_,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ minunit\_tmp\_e,\ minunit\_tmp\_r);\(\backslash\)}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ minunit\_status\ =\ 1;\(\backslash\)}}
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return;\(\backslash\)}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\ \ \ \ \}\ else\ \{\(\backslash\)}}
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ printf("{}."{});\(\backslash\)}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\ \ \ \ \}\(\backslash\)}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{)}}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00224\ \textcolor{comment}{\ *\ The\ following\ two\ functions\ were\ written\ by\ David\ Robert\ Nadeau}}
+\DoxyCodeLine{00225\ \textcolor{comment}{\ *\ from\ http://NadeauSoftware.com/\ and\ distributed\ under\ the}}
+\DoxyCodeLine{00226\ \textcolor{comment}{\ *\ Creative\ Commons\ Attribution\ 3.0\ Unported\ License}}
+\DoxyCodeLine{00227\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00236\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ mu\_timer\_real(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{00237\ \{}
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#if\ defined(\_WIN32)}}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{comment}{/*\ Windows\ 2000\ and\ later.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00240\ \ \ \ \ LARGE\_INTEGER\ Time;}
+\DoxyCodeLine{00241\ \ \ \ \ LARGE\_INTEGER\ Frequency;}
+\DoxyCodeLine{00242\ \ \ \ \ }
+\DoxyCodeLine{00243\ \ \ \ \ QueryPerformanceFrequency(\&Frequency);}
+\DoxyCodeLine{00244\ \ \ \ \ QueryPerformanceCounter(\&Time);}
+\DoxyCodeLine{00245\ \ \ \ \ }
+\DoxyCodeLine{00246\ \ \ \ \ Time.QuadPart\ *=\ 1000000;}
+\DoxyCodeLine{00247\ \ \ \ \ Time.QuadPart\ /=\ Frequency.QuadPart;}
+\DoxyCodeLine{00248\ \ \ \ \ }
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})Time.QuadPart\ /\ 1000000.0;}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\#elif\ (defined(\_\_hpux)\ ||\ defined(hpux))\ ||\ ((defined(\_\_sun\_\_)\ ||\ defined(\_\_sun)\ ||\ defined(sun))\ \&\&\ (defined(\_\_SVR4)\ ||\ defined(\_\_svr4\_\_)))}}
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{comment}{/*\ HP-\/UX,\ Solaris.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00253\ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})gethrtime(\ )\ /\ 1000000000.0;}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\#elif\ defined(\_\_MACH\_\_)\ \&\&\ defined(\_\_APPLE\_\_)}}
+\DoxyCodeLine{00256\ \ \ \ \ \textcolor{comment}{/*\ OSX.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ timeConvert\ =\ 0.0;}
+\DoxyCodeLine{00258\ \ \ \ \ \textcolor{keywordflow}{if}\ (\ timeConvert\ ==\ 0.0\ )}
+\DoxyCodeLine{00259\ \ \ \ \ \{}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ mach\_timebase\_info\_data\_t\ timeBase;}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ (void)mach\_timebase\_info(\ \&timeBase\ );}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ timeConvert\ =\ (double)timeBase.numer\ /}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ (\textcolor{keywordtype}{double})timeBase.denom\ /}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ 1000000000.0;}
+\DoxyCodeLine{00265\ \ \ \ \ \}}
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})mach\_absolute\_time(\ )\ *\ timeConvert;}
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#elif\ defined(\_POSIX\_VERSION)}}
+\DoxyCodeLine{00269\ \ \ \ \ \textcolor{comment}{/*\ POSIX.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keyword}{struct\ }timeval\ tm;}
+\DoxyCodeLine{00271\ \textcolor{preprocessor}{\#if\ defined(\_POSIX\_TIMERS)\ \&\&\ (\_POSIX\_TIMERS\ >\ 0)}}
+\DoxyCodeLine{00272\ \ \ \ \ \{}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }timespec\ ts;}
+\DoxyCodeLine{00274\ \textcolor{preprocessor}{\#if\ defined(CLOCK\_MONOTONIC\_PRECISE)}}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ BSD.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ CLOCK\_MONOTONIC\_PRECISE;}
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\#elif\ defined(CLOCK\_MONOTONIC\_RAW)}}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Linux.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ CLOCK\_MONOTONIC\_RAW;}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#elif\ defined(CLOCK\_HIGHRES)}}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Solaris.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ CLOCK\_HIGHRES;}
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\#elif\ defined(CLOCK\_MONOTONIC)}}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ AIX,\ BSD,\ Linux,\ POSIX,\ Solaris.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ CLOCK\_MONOTONIC;}
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#elif\ defined(CLOCK\_REALTIME)}}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ AIX,\ BSD,\ HP-\/UX,\ Linux,\ POSIX.\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ CLOCK\_REALTIME;}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ clockid\_t\ \textcolor{keywordtype}{id}\ =\ (clockid\_t)-\/1;\ \textcolor{comment}{/*\ Unknown.\ */}}
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ CLOCK\_*\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ \textcolor{keywordtype}{id}\ !=\ (clockid\_t)-\/1\ \&\&\ clock\_gettime(\ \textcolor{keywordtype}{id},\ \&ts\ )\ !=\ -\/1\ )}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})ts.tv\_sec\ +}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (double)ts.tv\_nsec\ /\ 1000000000.0;}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Fall\ thru.\ */}}
+\DoxyCodeLine{00296\ \ \ \ \ \}}
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_POSIX\_TIMERS\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00298\ }
+\DoxyCodeLine{00299\ \ \ \ \ \textcolor{comment}{/*\ AIX,\ BSD,\ Cygwin,\ HP-\/UX,\ Linux,\ OSX,\ POSIX,\ Solaris.\ -\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00300\ \ \ \ \ gettimeofday(\ \&tm,\ NULL\ );}
+\DoxyCodeLine{00301\ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})tm.tv\_sec\ +\ (double)tm.tv\_usec\ /\ 1000000.0;}
+\DoxyCodeLine{00302\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1.0;\ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Failed.\ */}}
+\DoxyCodeLine{00304\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00305\ \}}
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00311\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{double}\ mu\_timer\_cpu(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{00312\ \{}
+\DoxyCodeLine{00313\ \textcolor{preprocessor}{\#if\ defined(\_WIN32)}}
+\DoxyCodeLine{00314\ \ \ \ \ \textcolor{comment}{/*\ Windows\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00315\ \ \ \ \ FILETIME\ createTime;}
+\DoxyCodeLine{00316\ \ \ \ \ FILETIME\ exitTime;}
+\DoxyCodeLine{00317\ \ \ \ \ FILETIME\ kernelTime;}
+\DoxyCodeLine{00318\ \ \ \ \ FILETIME\ userTime;}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00320\ \ \ \ \ \textcolor{comment}{/*\ This\ approach\ has\ a\ resolution\ of\ 1/64\ second.\ Unfortunately,\ Windows'\ API\ does\ not\ offer\ better\ */}}
+\DoxyCodeLine{00321\ \ \ \ \ \textcolor{keywordflow}{if}\ (\ GetProcessTimes(\ GetCurrentProcess(\ ),}
+\DoxyCodeLine{00322\ \ \ \ \ \ \ \ \ \&createTime,\ \&exitTime,\ \&kernelTime,\ \&userTime\ )\ !=\ 0\ )}
+\DoxyCodeLine{00323\ \ \ \ \ \{}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ \ \ ULARGE\_INTEGER\ userSystemTime;}
+\DoxyCodeLine{00325\ \ \ \ \ \ \ \ \ memcpy(\&userSystemTime,\ \&userTime,\ \textcolor{keyword}{sizeof}(ULARGE\_INTEGER));}
+\DoxyCodeLine{00326\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})userSystemTime.QuadPart\ /\ 10000000.0;}
+\DoxyCodeLine{00327\ \ \ \ \ \}}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\#elif\ defined(\_\_unix\_\_)\ ||\ defined(\_\_unix)\ ||\ defined(unix)\ ||\ (defined(\_\_APPLE\_\_)\ \&\&\ defined(\_\_MACH\_\_))}}
+\DoxyCodeLine{00330\ \ \ \ \ \textcolor{comment}{/*\ AIX,\ BSD,\ Cygwin,\ HP-\/UX,\ Linux,\ OSX,\ and\ Solaris\ -\/-\/-\/-\/-\/-\/-\/-\/-\/\ */}}
+\DoxyCodeLine{00331\ }
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\#if\ defined(\_POSIX\_TIMERS)\ \&\&\ (\_POSIX\_TIMERS\ >\ 0)}}
+\DoxyCodeLine{00333\ \ \ \ \ \textcolor{comment}{/*\ Prefer\ high-\/res\ POSIX\ timers,\ when\ available.\ */}}
+\DoxyCodeLine{00334\ \ \ \ \ \{}
+\DoxyCodeLine{00335\ \ \ \ \ \ \ \ \ clockid\_t\ id;}
+\DoxyCodeLine{00336\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }timespec\ ts;}
+\DoxyCodeLine{00337\ \textcolor{preprocessor}{\#if\ \_POSIX\_CPUTIME\ >\ 0}}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Clock\ ids\ vary\ by\ OS.\ \ Query\ the\ id,\ if\ possible.\ */}}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ clock\_getcpuclockid(\ 0,\ \&\textcolor{keywordtype}{id}\ )\ ==\ -\/1\ )}
+\DoxyCodeLine{00340\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00341\ \textcolor{preprocessor}{\#if\ defined(CLOCK\_PROCESS\_CPUTIME\_ID)}}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Use\ known\ clock\ id\ for\ AIX,\ Linux,\ or\ Solaris.\ */}}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{id}\ =\ CLOCK\_PROCESS\_CPUTIME\_ID;}
+\DoxyCodeLine{00344\ \textcolor{preprocessor}{\#elif\ defined(CLOCK\_VIRTUAL)}}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Use\ known\ clock\ id\ for\ BSD\ or\ HP-\/UX.\ */}}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{id}\ =\ CLOCK\_VIRTUAL;}
+\DoxyCodeLine{00347\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{id}\ =\ (clockid\_t)-\/1;}
+\DoxyCodeLine{00349\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00350\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ \textcolor{keywordtype}{id}\ !=\ (clockid\_t)-\/1\ \&\&\ clock\_gettime(\ \textcolor{keywordtype}{id},\ \&ts\ )\ !=\ -\/1\ )}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})ts.tv\_sec\ +}
+\DoxyCodeLine{00352\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (double)ts.tv\_nsec\ /\ 1000000000.0;}
+\DoxyCodeLine{00353\ \ \ \ \ \}}
+\DoxyCodeLine{00354\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00356\ \textcolor{preprocessor}{\#if\ defined(RUSAGE\_SELF)}}
+\DoxyCodeLine{00357\ \ \ \ \ \{}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }rusage\ rusage;}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ getrusage(\ RUSAGE\_SELF,\ \&rusage\ )\ !=\ -\/1\ )}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})rusage.ru\_utime.tv\_sec\ +}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (double)rusage.ru\_utime.tv\_usec\ /\ 1000000.0;}
+\DoxyCodeLine{00362\ \ \ \ \ \}}
+\DoxyCodeLine{00363\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00364\ }
+\DoxyCodeLine{00365\ \textcolor{preprocessor}{\#if\ defined(\_SC\_CLK\_TCK)}}
+\DoxyCodeLine{00366\ \ \ \ \ \{}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ ticks\ =\ (double)sysconf(\ \_SC\_CLK\_TCK\ );}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }tms\ tms;}
+\DoxyCodeLine{00369\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ times(\ \&tms\ )\ !=\ (clock\_t)-\/1\ )}
+\DoxyCodeLine{00370\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})tms.tms\_utime\ /\ ticks;}
+\DoxyCodeLine{00371\ \ \ \ \ \}}
+\DoxyCodeLine{00372\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00373\ }
+\DoxyCodeLine{00374\ \textcolor{preprocessor}{\#if\ defined(CLOCKS\_PER\_SEC)}}
+\DoxyCodeLine{00375\ \ \ \ \ \{}
+\DoxyCodeLine{00376\ \ \ \ \ \ \ \ \ clock\_t\ cl\ =\ clock(\ );}
+\DoxyCodeLine{00377\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ cl\ !=\ (clock\_t)-\/1\ )}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})cl\ /\ (double)CLOCKS\_PER\_SEC;}
+\DoxyCodeLine{00379\ \ \ \ \ \}}
+\DoxyCodeLine{00380\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00381\ }
+\DoxyCodeLine{00382\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00383\ }
+\DoxyCodeLine{00384\ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;\ \ \ \ \ \ \textcolor{comment}{/*\ Failed.\ */}}
+\DoxyCodeLine{00385\ \}}
+\DoxyCodeLine{00386\ }
+\DoxyCodeLine{00387\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00388\ \}}
+\DoxyCodeLine{00389\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00391\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ MINUNIT\_MINUNIT\_H\ */}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

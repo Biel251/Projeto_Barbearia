@@ -2,7 +2,7 @@
 \hypertarget{main_8c}{}\label{main_8c}\index{main.c@{main.c}}
 
 
-Implementacao das funções da barbearia.  
+Implementacao das funcoes da barbearia.  
 
 
 {\ttfamily \+\#include $<$stdio.\+h$>$}\newline
@@ -12,37 +12,37 @@ Implementacao das funções da barbearia.
 \begin{DoxyCompactItemize}
 \item 
 double \doxymbox{\hyperlink{main_8c_a327bc6f667bc58d2ff58830e4f47db3d}{preco\+\_\+servico}} (int codigo)
-\item 
+\begin{DoxyCompactList}\small\item\em Consulta o preco de um servico da barbearia. \end{DoxyCompactList}\item 
 double \doxymbox{\hyperlink{main_8c_aa85914016378b2c449845823fa7cb52d}{calcular\+\_\+total}} (const int codigos\+[$\,$]\+, int quantidade)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Calcula o valor total dos servicos selecionados. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{main_8c_af56b7812b86f83544c4a2f826454db50}{validar\+\_\+horario}} (int hora)
+\begin{DoxyCompactList}\small\item\em Valida se o horario escolhido esta disponivel para agendamento. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{main_8c_a04df3f6e5ef4b6704337599147c01362}{validar\+\_\+usuario}} (const char cpf\+[$\,$]\+, const char senha\+[$\,$]\+)
+\begin{DoxyCompactList}\small\item\em Valida as credenciais de acesso do usuario. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{main_8c_adf72ff77a13d3433616f2072d0f0eda2}{verificar\+\_\+conflito\+\_\+agenda}} (int barbeiro\+\_\+solicitado, int dia\+\_\+solicitado, int hora\+\_\+solicitada, int barbeiro\+\_\+ocupado, int dia\+\_\+ocupado, int hora\+\_\+ocupada)
+\begin{DoxyCompactList}\small\item\em Verifica se ha conflito de horario na agenda de um barbeiro. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{main_8c_a3ee8ca88565aa79c733d132fd43b6c8e}{validar\+\_\+limite\+\_\+agendamento}} (int dias\+\_\+antecedencia)
+\begin{DoxyCompactList}\small\item\em Valida se a antecedencia do agendamento respeita o limite maximo. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{main_8c_af3d6041b56dffd1b9b3f296d9e5192eb}{validar\+\_\+servico\+\_\+cadastro}} (int duracao\+\_\+minutos, double preco, int ativo)
+\begin{DoxyCompactList}\small\item\em Valida os dados de cadastro e status de um servico. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-Implementacao das funções da barbearia. 
+Implementacao das funcoes da barbearia. 
 
-Implementacao de uma calculadora simples.
+\begin{DoxyAuthor}{Author}
+Gabriel R. 
 
-~\newline
+Joao Gabriel 
 
-
-@autor Gabriel R. JoÃ£o Gabriel Yara \begin{DoxyDate}{Date}
+Yara Maciel
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
 2026 
 \end{DoxyDate}
 \begin{DoxyVersion}{Version}
-1.\+0.\+0
+1.\+2.\+0 
 \end{DoxyVersion}
-Este arquivo contem funcoes basicas para realizar soma, subtracao, multiplicacao e divisao de numeros inteiros
-
-@autor Gabriel R. \begin{DoxyDate}{Date}
-2026 
-\end{DoxyDate}
-\begin{DoxyVersion}{Version}
-1.\+0.\+0 
-\end{DoxyVersion}
-
-
-Definition in file \doxymbox{\hyperlink{main_8c_source}{main.\+c}}.
-
 
 
 \label{main_8c_doc-func-members}
@@ -56,8 +56,23 @@ double calcular\+\_\+total (\begin{DoxyParamCaption}\item[{const int}]{codigos}{
 
 
 
-Definition at line \doxymbox{\hyperlink{main_8c_source_l00032}{32}} of file \doxymbox{\hyperlink{main_8c_source}{main.\+c}}.
+Calcula o valor total dos servicos selecionados. 
 
+Esta funcao recebe um vetor contendo os codigos dos servicos escolhidos, verifica se todos sao validos, soma os seus valores e aplica um desconto de R\$ 10,00 quando os servicos 1 e 2 estao presentes.
+
+
+\begin{DoxyParams}{Parameters}
+{\em codigos} & Vetor contendo os codigos dos servicos \\
+\hline
+{\em quantidade} & Quantidade de servicos selecionados \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+double O valor total dos servicos ou -\/1 caso algum codigo seja invalido
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+O desconto e aplicado quando os servicos 1 e 2 estao presentes na lista 
+\end{DoxyNote}
 \Hypertarget{main_8c_a327bc6f667bc58d2ff58830e4f47db3d}\index{main.c@{main.c}!preco\_servico@{preco\_servico}}
 \index{preco\_servico@{preco\_servico}!main.c@{main.c}}
 \doxysubsubsection{\texorpdfstring{preco\_servico()}{preco\_servico()}}
@@ -66,5 +81,149 @@ double preco\+\_\+servico (\begin{DoxyParamCaption}\item[{int}]{codigo}{}\end{Do
 
 
 
-Definition at line \doxymbox{\hyperlink{main_8c_source_l00021}{21}} of file \doxymbox{\hyperlink{main_8c_source}{main.\+c}}.
+Consulta o preco de um servico da barbearia. 
 
+Esta funcao recebe o codigo de um servico, verifica qual servico corresponde ao codigo e retorna o seu respectivo preco.
+
+
+\begin{DoxyParams}{Parameters}
+{\em codigo} & O codigo do servico a ser consultado \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+double O preco do servico ou -\/1 caso o codigo seja invalido
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Os codigos validos variam de 1 a 5 (1-\/Sobrancelha, 2-\/Corte, 3-\/Barba, 4-\/Combo, 5-\/Plano) 
+\end{DoxyNote}
+\Hypertarget{main_8c_af56b7812b86f83544c4a2f826454db50}\index{main.c@{main.c}!validar\_horario@{validar\_horario}}
+\index{validar\_horario@{validar\_horario}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{validar\_horario()}{validar\_horario()}}
+{\footnotesize\ttfamily \label{main_8c_af56b7812b86f83544c4a2f826454db50} 
+int validar\+\_\+horario (\begin{DoxyParamCaption}\item[{int}]{hora}{}\end{DoxyParamCaption})}
+
+
+
+Valida se o horario escolhido esta disponivel para agendamento. 
+
+Esta funcao recebe uma hora inteira, verifica se ela esta dentro do expediente da barbearia (das 9h as 19h) e garante que nao coincida com o horario de almoco (12h).
+
+
+\begin{DoxyParams}{Parameters}
+{\em hora} & O horario inteiro desejado para o atendimento \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 1 se o horario estiver disponivel ou -\/1 caso contrario
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Horarios validos vao de 9 a 19, exceto as 12 horas 
+\end{DoxyNote}
+\Hypertarget{main_8c_a3ee8ca88565aa79c733d132fd43b6c8e}\index{main.c@{main.c}!validar\_limite\_agendamento@{validar\_limite\_agendamento}}
+\index{validar\_limite\_agendamento@{validar\_limite\_agendamento}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{validar\_limite\_agendamento()}{validar\_limite\_agendamento()}}
+{\footnotesize\ttfamily \label{main_8c_a3ee8ca88565aa79c733d132fd43b6c8e} 
+int validar\+\_\+limite\+\_\+agendamento (\begin{DoxyParamCaption}\item[{int}]{dias\+\_\+antecedencia}{}\end{DoxyParamCaption})}
+
+
+
+Valida se a antecedencia do agendamento respeita o limite maximo. 
+
+Atende ao requisito de limite de agendamento futuro, permitindo marcacoes somente com ate 60 dias (dois meses) de antecedencia.
+
+
+\begin{DoxyParams}{Parameters}
+{\em dias\+\_\+antecedencia} & Quantidade de dias entre a data atual e a data escolhida \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 1 se estiver dentro do prazo permitido (0 a 60 dias) ou -\/1 caso contrario
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Dias negativos (passado) ou acima de 60 dias sao bloqueados 
+\end{DoxyNote}
+\Hypertarget{main_8c_af3d6041b56dffd1b9b3f296d9e5192eb}\index{main.c@{main.c}!validar\_servico\_cadastro@{validar\_servico\_cadastro}}
+\index{validar\_servico\_cadastro@{validar\_servico\_cadastro}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{validar\_servico\_cadastro()}{validar\_servico\_cadastro()}}
+{\footnotesize\ttfamily \label{main_8c_af3d6041b56dffd1b9b3f296d9e5192eb} 
+int validar\+\_\+servico\+\_\+cadastro (\begin{DoxyParamCaption}\item[{int}]{duracao\+\_\+minutos}{, }\item[{double}]{preco}{, }\item[{int}]{ativo}{}\end{DoxyParamCaption})}
+
+
+
+Valida os dados de cadastro e status de um servico. 
+
+Verifica se a duracao em minutos e maior que zero, se o preco e positivo e se o status do servico esta ativo (1) antes de liberar para agenda.
+
+
+\begin{DoxyParams}{Parameters}
+{\em duracao\+\_\+minutos} & Tempo estimado do servico em minutos \\
+\hline
+{\em preco} & Valor cobrado pelo servico em reais \\
+\hline
+{\em ativo} & Indicador de status (1 = ativo, 0 = inativo) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 1 se o servico for valido e ativo para agendamento, ou -\/1 caso contrario
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Servicos inativos (ativo != 1) ou com valores zerados/\+negativos sao recusados 
+\end{DoxyNote}
+\Hypertarget{main_8c_a04df3f6e5ef4b6704337599147c01362}\index{main.c@{main.c}!validar\_usuario@{validar\_usuario}}
+\index{validar\_usuario@{validar\_usuario}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{validar\_usuario()}{validar\_usuario()}}
+{\footnotesize\ttfamily \label{main_8c_a04df3f6e5ef4b6704337599147c01362} 
+int validar\+\_\+usuario (\begin{DoxyParamCaption}\item[{const char}]{cpf}{\+[$\,$], }\item[{const char}]{senha}{\+[$\,$]}\end{DoxyParamCaption})}
+
+
+
+Valida as credenciais de acesso do usuario. 
+
+Esta funcao recebe o CPF e a senha do usuario, verifica se o CPF possui exatamente 11 caracteres e se a senha possui no minimo 8 caracteres.
+
+
+\begin{DoxyParams}{Parameters}
+{\em cpf} & Vetor de caracteres contendo o CPF do usuario \\
+\hline
+{\em senha} & Vetor de caracteres contendo a senha do usuario \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 1 se os dados forem validos ou -\/1 caso algum dado seja invalido
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+O CPF deve conter 11 digitos sem pontuacao e a senha ao menos 8 caracteres 
+\end{DoxyNote}
+\Hypertarget{main_8c_adf72ff77a13d3433616f2072d0f0eda2}\index{main.c@{main.c}!verificar\_conflito\_agenda@{verificar\_conflito\_agenda}}
+\index{verificar\_conflito\_agenda@{verificar\_conflito\_agenda}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{verificar\_conflito\_agenda()}{verificar\_conflito\_agenda()}}
+{\footnotesize\ttfamily \label{main_8c_adf72ff77a13d3433616f2072d0f0eda2} 
+int verificar\+\_\+conflito\+\_\+agenda (\begin{DoxyParamCaption}\item[{int}]{barbeiro\+\_\+solicitado}{, }\item[{int}]{dia\+\_\+solicitado}{, }\item[{int}]{hora\+\_\+solicitada}{, }\item[{int}]{barbeiro\+\_\+ocupado}{, }\item[{int}]{dia\+\_\+ocupado}{, }\item[{int}]{hora\+\_\+ocupada}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se ha conflito de horario na agenda de um barbeiro. 
+
+Implementa o requisito de agendamento unico por barbeiro e horario, impedindo reservas duplicadas na mesma data, hora e profissional.
+
+
+\begin{DoxyParams}{Parameters}
+{\em barbeiro\+\_\+solicitado} & ID do barbeiro escolhido pelo cliente \\
+\hline
+{\em dia\+\_\+solicitado} & Dia do mes pretendido (1 a 31) \\
+\hline
+{\em hora\+\_\+solicitada} & Hora pretendida para o atendimento \\
+\hline
+{\em barbeiro\+\_\+ocupado} & ID do barbeiro de um agendamento ja ativo \\
+\hline
+{\em dia\+\_\+ocupado} & Dia do agendamento ja ativo \\
+\hline
+{\em hora\+\_\+ocupada} & Hora do agendamento ja ativo \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 1 se o horario estiver livre ou -\/1 caso haja conflito
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Retorna -\/1 somente quando barbeiro, dia e hora coincidem simultaneamente 
+\end{DoxyNote}
