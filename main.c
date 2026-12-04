@@ -16,44 +16,6 @@
 #include "servicos.h"
 
 
-/**
- * @brief Calcula o valor total dos servicos selecionados
- * @details Esta funcao recebe um vetor contendo os codigos
- * dos servicos escolhidos, verifica se todos sao validos,
- * soma os seus valores e aplica um desconto de R$ 10,00
- * quando os servicos 1 e 2 estao presentes.
- *
- * @param codigos Vetor contendo os codigos dos servicos
- * @param quantidade Quantidade de servicos selecionados
- * @return double O valor total dos servicos ou -1 caso
- * algum codigo seja invalido
- *
- * @note O desconto e aplicado quando os servicos 1 e 2
- * estao presentes na lista
- */
-double calcular_total(const int codigos[], int quantidade) {
-    double total = 0.0;
-    int tem_servico_1 = 0;
-    int tem_servico_2 = 0;
-    int i;
-
-    for (i = 0; i < quantidade; i++) {
-        double preco = preco_servico(codigos[i]);
-        if (preco < 0) {
-            return -1;
-        }
-        if (codigos[i] == 1) tem_servico_1 = 1;
-        if (codigos[i] == 2) tem_servico_2 = 1;
-               
-        total = total + preco;
-    }
-
-    if (tem_servico_1 && tem_servico_2) {
-        total -= 10.0; 
-    }
-    
-    return total;
-}
 
 /**
  * @brief Valida se o horario escolhido esta disponivel para agendamento

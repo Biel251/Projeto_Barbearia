@@ -20,3 +20,27 @@ double preco_servico(int codigo) {
 		default: return -1;
 	}
 }
+
+double calcular_total(const int codigos[], int quantidade) {
+    double total = 0.0;
+    int tem_servico_1 = 0;
+    int tem_servico_2 = 0;
+    int i;
+
+    for (i = 0; i < quantidade; i++) {
+        double preco = preco_servico(codigos[i]);
+        if (preco < 0) {
+            return -1;
+        }
+        if (codigos[i] == 1) tem_servico_1 = 1;
+        if (codigos[i] == 2) tem_servico_2 = 1;
+
+        total = total + preco;
+    }
+
+    if (tem_servico_1 && tem_servico_2) {
+        total -= 10.0; 
+    }
+
+    return total;
+}
