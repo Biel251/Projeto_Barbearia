@@ -13,28 +13,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "servicos.h"
 
-/**
- * @brief Consulta o preco de um servico da barbearia
- * @details Esta funcao recebe o codigo de um servico,
- * verifica qual servico corresponde ao codigo e retorna
- * o seu respectivo preco.
- *
- * @param codigo O codigo do servico a ser consultado
- * @return double O preco do servico ou -1 caso o codigo seja invalido
- *
- * @note Os codigos validos variam de 1 a 5 (1-Sobrancelha, 2-Corte, 3-Barba, 4-Combo, 5-Plano)
- */
-double preco_servico(int codigo){
-	switch(codigo) {
-		case 1: return 25.0;
-		case 2: return 35.0;
-		case 3: return 25.0;
-		case 4: return 50.0;
-		case 5: return 120.0;
-		default: return -1;
-	}
-}
 
 /**
  * @brief Calcula o valor total dos servicos selecionados
