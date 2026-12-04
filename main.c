@@ -14,24 +14,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include "servicos.h"
+#include "agenda.h"
 
 
 
-/**
- * @brief Valida se o horario escolhido esta disponivel para agendamento
- * @details Esta funcao recebe uma hora inteira, verifica se ela esta
- * dentro do expediente da barbearia (das 9h as 19h) e garante que
- * nao coincida com o horario de almoco (12h).
- *
- * @param hora O horario inteiro desejado para o atendimento
- * @return int 1 se o horario estiver disponivel ou -1 caso contrario
- *
- * @note Horarios validos vao de 9 a 19, exceto as 12 horas
- */
-int validar_horario (int hora){
-	if ( hora<9 || hora>19 || hora==12) return -1;
-	else return 1;
-}
+
 
 /**
  * @brief Valida as credenciais de acesso do usuario

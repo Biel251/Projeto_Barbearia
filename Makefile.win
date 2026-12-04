@@ -4,8 +4,8 @@
 CPP      = g++.exe
 CC       = gcc.exe
 WINDRES  = windres.exe
-OBJ      = main.o TesteProjetoBarbearia.o servicos.o
-LINKOBJ  = main.o TesteProjetoBarbearia.o servicos.o
+OBJ      = main.o TesteProjetoBarbearia.o servicos.o agenda.o
+LINKOBJ  = main.o TesteProjetoBarbearia.o servicos.o agenda.o
 LIBS     = -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib" -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc
 INCS     = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
 CXXINCS  = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
@@ -32,3 +32,6 @@ TesteProjetoBarbearia.o: TesteProjetoBarbearia.c
 
 servicos.o: servicos.c
 	$(CC) -c servicos.c -o servicos.o $(CFLAGS)
+
+agenda.o: agenda.c
+	$(CC) -c agenda.c -o agenda.o $(CFLAGS)
