@@ -17,8 +17,8 @@
 #include <locale.h>
 #include "minunit.h"
 #include "servicos.h"
+#include "agenda.h"
 
-int validar_horario(int hora);
 int validar_usuario(const char cpf[], const char senha[]);
 
 
