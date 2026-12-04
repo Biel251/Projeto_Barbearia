@@ -1,0 +1,54 @@
+\doxysection{agenda.\+c File Reference}
+\hypertarget{agenda_8c}{}\label{agenda_8c}\index{agenda.c@{agenda.c}}
+
+
+Implementacao das funcoes de agenda e horarios da barbearia.  
+
+
+{\ttfamily \+\#include "{}agenda.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{agenda_8c_af56b7812b86f83544c4a2f826454db50}{validar\+\_\+horario}} (int hora)
+\begin{DoxyCompactList}\small\item\em Valida se o horario solicitado esta dentro do expediente da barbearia (09h as 19h, exceto 12h). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementacao das funcoes de agenda e horarios da barbearia. 
+
+\begin{DoxyAuthor}{Author}
+Gabriel R. 
+
+Joao Gabriel 
+
+Yara Maciel 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2026 
+\end{DoxyDate}
+\begin{DoxyVersion}{Version}
+1.\+3.\+0 
+\end{DoxyVersion}
+
+
+\label{agenda_8c_doc-func-members}
+\Hypertarget{agenda_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{agenda_8c_af56b7812b86f83544c4a2f826454db50}\index{agenda.c@{agenda.c}!validar\_horario@{validar\_horario}}
+\index{validar\_horario@{validar\_horario}!agenda.c@{agenda.c}}
+\doxysubsubsection{\texorpdfstring{validar\_horario()}{validar\_horario()}}
+{\footnotesize\ttfamily \label{agenda_8c_af56b7812b86f83544c4a2f826454db50} 
+int validar\+\_\+horario (\begin{DoxyParamCaption}\item[{int}]{hora}{}\end{DoxyParamCaption})}
+
+
+
+Valida se o horario solicitado esta dentro do expediente da barbearia (09h as 19h, exceto 12h). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em hora} & A hora inteira do agendamento \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 1 se o horario for valido ou -\/1 caso contrario 
+\end{DoxyReturn}

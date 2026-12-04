@@ -8,17 +8,13 @@ Suite Unificada de Testes Unitarios do Sistema de Barbearia com Min\+Unit.
 {\ttfamily \+\#include $<$stdio.\+h$>$}\newline
 {\ttfamily \+\#include $<$locale.\+h$>$}\newline
 {\ttfamily \+\#include "{}minunit.\+h"{}}\newline
+{\ttfamily \+\#include "{}servicos.\+h"{}}\newline
+{\ttfamily \+\#include "{}agenda.\+h"{}}\newline
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-int \doxymbox{\hyperlink{_teste_projeto_barbearia_8c_af56b7812b86f83544c4a2f826454db50}{validar\+\_\+horario}} (int hora)
-\begin{DoxyCompactList}\small\item\em Valida se o horario escolhido esta disponivel para agendamento. \end{DoxyCompactList}\item 
 int \doxymbox{\hyperlink{_teste_projeto_barbearia_8c_a04df3f6e5ef4b6704337599147c01362}{validar\+\_\+usuario}} (const char cpf\+[$\,$]\+, const char senha\+[$\,$]\+)
 \begin{DoxyCompactList}\small\item\em Valida as credenciais de acesso do usuario. \end{DoxyCompactList}\item 
-double \doxymbox{\hyperlink{_teste_projeto_barbearia_8c_a327bc6f667bc58d2ff58830e4f47db3d}{preco\+\_\+servico}} (int codigo)
-\begin{DoxyCompactList}\small\item\em Consulta o preco de um servico da barbearia. \end{DoxyCompactList}\item 
-double \doxymbox{\hyperlink{_teste_projeto_barbearia_8c_aa85914016378b2c449845823fa7cb52d}{calcular\+\_\+total}} (const int codigos\+[$\,$]\+, int quantidade)
-\begin{DoxyCompactList}\small\item\em Calcula o valor total dos servicos selecionados. \end{DoxyCompactList}\item 
 int \doxymbox{\hyperlink{_teste_projeto_barbearia_8c_adf72ff77a13d3433616f2072d0f0eda2}{verificar\+\_\+conflito\+\_\+agenda}} (int barbeiro\+\_\+solicitado, int dia\+\_\+solicitado, int hora\+\_\+solicitada, int barbeiro\+\_\+ocupado, int dia\+\_\+ocupado, int hora\+\_\+ocupada)
 \begin{DoxyCompactList}\small\item\em Verifica se ha conflito de horario na agenda de um barbeiro. \end{DoxyCompactList}\item 
 int \doxymbox{\hyperlink{_teste_projeto_barbearia_8c_a3ee8ca88565aa79c733d132fd43b6c8e}{validar\+\_\+limite\+\_\+agendamento}} (int dias\+\_\+antecedencia)
@@ -101,77 +97,6 @@ Yara Maciel
 \label{_teste_projeto_barbearia_8c_doc-func-members}
 \Hypertarget{_teste_projeto_barbearia_8c_doc-func-members}
 \doxysubsection{Function Documentation}
-\Hypertarget{_teste_projeto_barbearia_8c_aa85914016378b2c449845823fa7cb52d}\index{TesteProjetoBarbearia.c@{TesteProjetoBarbearia.c}!calcular\_total@{calcular\_total}}
-\index{calcular\_total@{calcular\_total}!TesteProjetoBarbearia.c@{TesteProjetoBarbearia.c}}
-\doxysubsubsection{\texorpdfstring{calcular\_total()}{calcular\_total()}}
-{\footnotesize\ttfamily \label{_teste_projeto_barbearia_8c_aa85914016378b2c449845823fa7cb52d} 
-double calcular\+\_\+total (\begin{DoxyParamCaption}\item[{const int}]{codigos}{\+[$\,$], }\item[{int}]{quantidade}{}\end{DoxyParamCaption})}
-
-
-
-Calcula o valor total dos servicos selecionados. 
-
-Esta funcao recebe um vetor contendo os codigos dos servicos escolhidos, verifica se todos sao validos, soma os seus valores e aplica um desconto de R\$ 10,00 quando os servicos 1 e 2 estao presentes.
-
-
-\begin{DoxyParams}{Parameters}
-{\em codigos} & Vetor contendo os codigos dos servicos \\
-\hline
-{\em quantidade} & Quantidade de servicos selecionados \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-double O valor total dos servicos ou -\/1 caso algum codigo seja invalido
-\end{DoxyReturn}
-\begin{DoxyNote}{Note}
-O desconto e aplicado quando os servicos 1 e 2 estao presentes na lista 
-\end{DoxyNote}
-\Hypertarget{_teste_projeto_barbearia_8c_a327bc6f667bc58d2ff58830e4f47db3d}\index{TesteProjetoBarbearia.c@{TesteProjetoBarbearia.c}!preco\_servico@{preco\_servico}}
-\index{preco\_servico@{preco\_servico}!TesteProjetoBarbearia.c@{TesteProjetoBarbearia.c}}
-\doxysubsubsection{\texorpdfstring{preco\_servico()}{preco\_servico()}}
-{\footnotesize\ttfamily \label{_teste_projeto_barbearia_8c_a327bc6f667bc58d2ff58830e4f47db3d} 
-double preco\+\_\+servico (\begin{DoxyParamCaption}\item[{int}]{codigo}{}\end{DoxyParamCaption})}
-
-
-
-Consulta o preco de um servico da barbearia. 
-
-Esta funcao recebe o codigo de um servico, verifica qual servico corresponde ao codigo e retorna o seu respectivo preco.
-
-
-\begin{DoxyParams}{Parameters}
-{\em codigo} & O codigo do servico a ser consultado \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-double O preco do servico ou -\/1 caso o codigo seja invalido
-\end{DoxyReturn}
-\begin{DoxyNote}{Note}
-Os codigos validos variam de 1 a 5 (1-\/Sobrancelha, 2-\/Corte, 3-\/Barba, 4-\/Combo, 5-\/Plano) 
-\end{DoxyNote}
-\Hypertarget{_teste_projeto_barbearia_8c_af56b7812b86f83544c4a2f826454db50}\index{TesteProjetoBarbearia.c@{TesteProjetoBarbearia.c}!validar\_horario@{validar\_horario}}
-\index{validar\_horario@{validar\_horario}!TesteProjetoBarbearia.c@{TesteProjetoBarbearia.c}}
-\doxysubsubsection{\texorpdfstring{validar\_horario()}{validar\_horario()}}
-{\footnotesize\ttfamily \label{_teste_projeto_barbearia_8c_af56b7812b86f83544c4a2f826454db50} 
-int validar\+\_\+horario (\begin{DoxyParamCaption}\item[{int}]{hora}{}\end{DoxyParamCaption})}
-
-
-
-Valida se o horario escolhido esta disponivel para agendamento. 
-
-Esta funcao recebe uma hora inteira, verifica se ela esta dentro do expediente da barbearia (das 9h as 19h) e garante que nao coincida com o horario de almoco (12h).
-
-
-\begin{DoxyParams}{Parameters}
-{\em hora} & O horario inteiro desejado para o atendimento \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-int 1 se o horario estiver disponivel ou -\/1 caso contrario
-\end{DoxyReturn}
-\begin{DoxyNote}{Note}
-Horarios validos vao de 9 a 19, exceto as 12 horas 
-\end{DoxyNote}
 \Hypertarget{_teste_projeto_barbearia_8c_a3ee8ca88565aa79c733d132fd43b6c8e}\index{TesteProjetoBarbearia.c@{TesteProjetoBarbearia.c}!validar\_limite\_agendamento@{validar\_limite\_agendamento}}
 \index{validar\_limite\_agendamento@{validar\_limite\_agendamento}!TesteProjetoBarbearia.c@{TesteProjetoBarbearia.c}}
 \doxysubsubsection{\texorpdfstring{validar\_limite\_agendamento()}{validar\_limite\_agendamento()}}

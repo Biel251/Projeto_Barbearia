@@ -1,0 +1,76 @@
+\doxysection{servicos.\+c File Reference}
+\hypertarget{servicos_8c}{}\label{servicos_8c}\index{servicos.c@{servicos.c}}
+
+
+Implementacao das funcoes de servicos da barbearia.  
+
+
+{\ttfamily \+\#include "{}servicos.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+double \doxymbox{\hyperlink{servicos_8c_a327bc6f667bc58d2ff58830e4f47db3d}{preco\+\_\+servico}} (int codigo)
+\begin{DoxyCompactList}\small\item\em Consulta o preco de um servico da barbearia. \end{DoxyCompactList}\item 
+double \doxymbox{\hyperlink{servicos_8c_aa85914016378b2c449845823fa7cb52d}{calcular\+\_\+total}} (const int codigos\+[$\,$]\+, int quantidade)
+\begin{DoxyCompactList}\small\item\em Calcula o valor total dos servicos selecionados aplicando desconto de combo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementacao das funcoes de servicos da barbearia. 
+
+\begin{DoxyAuthor}{Author}
+Gabriel R. 
+
+Joao Gabriel 
+
+Yara Maciel 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2026 
+\end{DoxyDate}
+\begin{DoxyVersion}{Version}
+1.\+3.\+0 
+\end{DoxyVersion}
+
+
+\label{servicos_8c_doc-func-members}
+\Hypertarget{servicos_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{servicos_8c_aa85914016378b2c449845823fa7cb52d}\index{servicos.c@{servicos.c}!calcular\_total@{calcular\_total}}
+\index{calcular\_total@{calcular\_total}!servicos.c@{servicos.c}}
+\doxysubsubsection{\texorpdfstring{calcular\_total()}{calcular\_total()}}
+{\footnotesize\ttfamily \label{servicos_8c_aa85914016378b2c449845823fa7cb52d} 
+double calcular\+\_\+total (\begin{DoxyParamCaption}\item[{const int}]{codigos}{\+[$\,$], }\item[{int}]{quantidade}{}\end{DoxyParamCaption})}
+
+
+
+Calcula o valor total dos servicos selecionados aplicando desconto de combo. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em codigos} & Vetor contendo os codigos dos servicos \\
+\hline
+{\em quantidade} & Quantidade de servicos selecionados \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+double O valor total dos servicos ou -\/1 caso algum codigo seja invalido 
+\end{DoxyReturn}
+\Hypertarget{servicos_8c_a327bc6f667bc58d2ff58830e4f47db3d}\index{servicos.c@{servicos.c}!preco\_servico@{preco\_servico}}
+\index{preco\_servico@{preco\_servico}!servicos.c@{servicos.c}}
+\doxysubsubsection{\texorpdfstring{preco\_servico()}{preco\_servico()}}
+{\footnotesize\ttfamily \label{servicos_8c_a327bc6f667bc58d2ff58830e4f47db3d} 
+double preco\+\_\+servico (\begin{DoxyParamCaption}\item[{int}]{codigo}{}\end{DoxyParamCaption})}
+
+
+
+Consulta o preco de um servico da barbearia. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em codigo} & O codigo do servico a ser consultado (1 a 5) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+double O preco do servico ou -\/1 caso o codigo seja invalido 
+\end{DoxyReturn}
