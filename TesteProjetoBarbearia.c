@@ -19,7 +19,7 @@
 
 int validar_horario(int hora);
 int validar_usuario(const char cpf[], const char senha[]);
-double preco_servico(int codigo);
+#include "servicos.h"
 double calcular_total(const int codigos[], int quantidade);
 int verificar_conflito_agenda(int barbeiro_solicitado, int dia_solicitado, int hora_solicitada,
 int barbeiro_ocupado, int dia_ocupado, int hora_ocupada);
