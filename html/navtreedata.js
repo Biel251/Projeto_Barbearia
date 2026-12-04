@@ -25,6 +25,14 @@
 var NAVTREE =
 [
   [ "Projeto Barbearia", "index.html", [
+    [ "Sistema de Gerenciamento de Barbearia (<span class=\"tt\">Projeto_Barbearia</span>)", "md__r_e_a_d_m_e.html", [
+      [ "1. Sobre o Projeto", "md__r_e_a_d_m_e.html#autotoc_md1", null ],
+      [ "2. Integrantes do Grupo", "md__r_e_a_d_m_e.html#autotoc_md2", null ],
+      [ "3. Tecnologias e Ferramentas Utilizadas", "md__r_e_a_d_m_e.html#autotoc_md3", null ],
+      [ "4. Arquitetura e Modularização do Código", "md__r_e_a_d_m_e.html#autotoc_md4", null ],
+      [ "5. Documentação de Engenharia de Software (<span class=\"tt\">docs/</span>)", "md__r_e_a_d_m_e.html#autotoc_md5", null ],
+      [ "6. Como Compilar e Executar os Testes", "md__r_e_a_d_m_e.html#autotoc_md6", null ]
+    ] ],
     [ "Files", "files.html", [
       [ "File List", "files.html", "files_dup" ],
       [ "File Members", "globals.html", [
